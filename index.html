@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss & Moon Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;700&family=Caveat:wght@500;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE gentle, curious storybook; a forest library you wander through
+   IDEA an illustrated field notebook and card library kept in a woodland study
+   PICTURE layered forest scene with fox, rabbit and black cat; drawn cards, bagua wheel, hexagram lines
+   COLOUR warm cream ground, forest green fields, sage support, dusty gold accent, lavender for intuition
+   TYPE Cormorant Garamond / Noto Serif SC headings, Karla / Noto Sans SC body, Caveat handwritten notes
+   LAYOUT hero scene with title in its quiet sky; sections as bands; stacked title, picture, controls on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F1E7,#18231d);--ink:light-dark(#2c2a24,#efe8d8);--muted:light-dark(#655d50,#bfb6a3);
+--panel:light-dark(#fffbf3,#1f2e26);--line:light-dark(#e2d7c1,#36493d);--forest:light-dark(#344E41,#2a4236);
+--forest-ink:light-dark(#344E41,#b9c8a2);--sage:#A3B18A;--sage-soft:light-dark(#e3e8d6,#25362c);--gold:#C5A46D;
+--gold-ink:light-dark(#8a6a33,#d8bb86);--brown:#8B7355;--lav:#B7A6C9;--lav-soft:light-dark(#ece6f3,#2b2a38);
+--sky1:light-dark(#f3ecdc,#142019);--sky2:light-dark(#dfe5cf,#22372c);--hill1:light-dark(#c9d2b4,#2b4234);--hill2:light-dark(#A3B18A,#304b3b);
+--ground:light-dark(#6f8a62,#22382b);--trunk:light-dark(#8B7355,#4f4233);--canopy:light-dark(#344E41,#1c3127);--moon:light-dark(#f8efd6,#efe3bf);
+--fox:#b8784a;--card:light-dark(#fffaf0,#23332a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Karla,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body:not(.zh) .zh{display:none}
+body.zh .en{display:none}
+h1,h2,h3,h4{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance;color:var(--forest-ink)}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4vw,44px)}
+h3{font-size:24px}
+h4{font-size:19px}
+body.zh h1,body.zh h2,body.zh h3{font-family:"Noto Serif SC","Cormorant Garamond",serif;letter-spacing:0}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--forest-ink)}
+.hand{font-family:Caveat,"Noto Sans SC",cursive;font-size:22px;color:var(--gold-ink);line-height:1.2}
+.small{font-size:14px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.band.tint{background:var(--sage-soft)}
+.band.deep{background:var(--forest);color:#f3eddf}
+.band.deep h2,.band.deep h3{color:#f6f1e7}
+.band.deep .small{color:#d4dcc4}
+.sample{display:inline-block;font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:2px 10px;margin-bottom:14px}
+button,.btn{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--forest-ink);background:var(--forest);color:#f6f1e7;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px -8px #344E41}
+.btn.ghost{background:transparent;color:var(--forest-ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2c2a24}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px}
+.chip[aria-pressed=true]{background:var(--forest);color:#f6f1e7;border-color:var(--forest)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+label{font-weight:700;font-size:15px;display:block;margin:0 0 6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.5vw,28px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);max-width:1320px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest-ink);font-family:"Cormorant Garamond","Noto Serif SC",serif;font-weight:700;font-size:23px;white-space:nowrap}
+.brand svg{width:38px;height:38px;flex:none}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav.main a{padding:8px 11px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}
+nav.main a[aria-current=page]{background:var(--sage-soft);color:var(--forest-ink);font-weight:700}
+nav.main a:hover{background:var(--sage-soft)}
+.lang{min-height:40px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold-ink);padding:4px 14px;font-weight:700}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+@media(max-width:1080px){.burger{display:block;margin-left:auto}nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:10px 16px 18px;border-bottom:1px solid var(--line)}nav.main.open{display:flex}nav.main a{padding:12px 14px;font-size:17px}}
+/* hero */
+.hero{position:relative;min-height:600px;overflow:hidden;background:var(--sky1)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;z-index:2;max-width:560px;padding:clamp(48px,8vw,110px) max(5vw,16px) 40px}
+.hero .txt p{font-size:19px;color:var(--ink)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.leaf{position:absolute;z-index:1;width:26px;height:26px;color:var(--sage);animation:fall 14s linear infinite;opacity:.85;top:-40px}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(-40px,320px) rotate(160deg)}100%{transform:translate(20px,680px) rotate(340deg)}}
+.tw{animation:tw 3.5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+@media(max-width:760px){.hero{min-height:0;display:flex;flex-direction:column}.hero svg.scene{position:relative;height:330px;order:2}.hero .txt{padding-bottom:8px}.leaf{display:none}}
+@media(prefers-reduced-motion:reduce){.leaf{display:none}.tw{animation:none}*{transition:none!important}}
+/* features */
+.feat{position:relative;padding-top:120px;overflow:hidden}
+.feat svg.ill{position:absolute;top:14px;left:20px;width:110px;height:100px}
+.feat .go{margin-top:6px;font-weight:700;text-decoration:none}
+/* tarot cards */
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px}
+.tc{position:relative;aspect-ratio:3/5;perspective:1100px;cursor:pointer;border-radius:12px}
+.tc .fl{position:absolute;inset:0;transition:transform .75s cubic-bezier(.3,.75,.3,1);transform-style:preserve-3d;border-radius:12px;box-shadow:0 2px 0 var(--line),0 14px 22px -16px #2c2a24}
+.tc:hover .fl{box-shadow:0 2px 0 var(--line),0 20px 26px -14px #2c2a24}
+.tc.on .fl{transform:rotateY(180deg)}
+.tc .fa,.tc .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden}
+img.art{width:100%;height:100%;object-fit:cover;display:block}
+.tc .fa{background:#fbf8f0}
+.tc .bk{transform:rotateY(180deg);background:var(--card);border:2px solid var(--gold);padding:11px 10px 10px;display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.35;overflow-y:auto;color:var(--ink)}
+.bk .bn{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-size:19px;line-height:1.1;color:var(--forest-ink)}
+.bk .bm{font-size:13px;color:var(--muted);margin-bottom:4px}
+.bk .bl{font-weight:700;color:#5f8a5a;margin-top:4px}
+.bk .bl.rv{color:#7a6496}
+.bk .ba{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
+.bk .ba{flex-wrap:nowrap}.bk .ba .mini{flex:1 1 auto}
+.mini{min-height:34px;border-radius:999px;border:1.5px solid var(--forest-ink);background:var(--forest);color:#f6f1e7;font-size:13px;font-weight:700;padding:3px 8px;white-space:nowrap}
+.mini.alt{background:transparent;color:var(--forest-ink)}
+.tc .st{position:absolute;top:8px;right:8px;width:14px;height:14px;border-radius:50%;border:2px solid #f6efdf;z-index:2}
+.st.studied{background:#5f8a5a}.st.review{background:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.filters input{max-width:280px}
+.art{font-family:"Cormorant Garamond","Noto Serif SC",serif}
+/* progress */
+.prow{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:12px;align-items:center;margin:9px 0;font-size:15px}
+.track{height:12px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.track .a{background:#5f8a5a}.track .b{background:var(--gold)}
+.prow b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* modal */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(30,40,33,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.overlay[hidden]{display:none}
+.sheet{background:var(--bg);border-radius:24px;max-width:960px;width:100%;padding:clamp(18px,3vw,36px);position:relative;border:1px solid var(--line)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px}
+.detail{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}
+.detail .big img{width:100%;height:auto;border-radius:12px;box-shadow:0 10px 24px -14px #2c2a24}
+@media(max-width:640px){.detail{grid-template-columns:minmax(0,1fr)}.detail .big{max-width:200px;margin:auto}}
+.kw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.kw div{border-radius:14px;padding:12px 14px;background:var(--sage-soft)}
+.kw div.rev{background:var(--lav-soft)}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.areas div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);font-size:15px}
+@media(max-width:520px){.kw,.areas{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* spreads */
+.spreadbox{position:relative;aspect-ratio:5/4;min-width:540px;background:var(--sage-soft);border-radius:22px;border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.slot{position:absolute;transform:translate(-50%,-50%);width:10%;aspect-ratio:3/5;border:1.5px dashed var(--brown);border-radius:8px;background:color-mix(in srgb,var(--panel) 70%,transparent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--muted);padding:0}
+.slot.rot{transform:translate(-50%,-50%) rotate(90deg)}
+.slot img{width:100%;height:100%;border-radius:6px}
+.slot img.rv{transform:rotate(180deg)}
+.slot .n{position:absolute;top:-10px;left:-10px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2c2a24;font-size:13px;display:flex;align-items:center;justify-content:center}
+.poslist{counter-reset:p;list-style:none;padding:0;margin:0}
+.poslist li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.poslist li b{color:var(--forest-ink)}
+/* daily */
+.flip{width:210px;aspect-ratio:3/5;perspective:900px;border:0;background:none;padding:0;flex:none}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden}
+.flip .b{transform:rotateY(180deg)}
+.flip svg{width:100%;height:100%}
+.daily{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.daily .copy{flex:1 1 300px}
+/* mei hua */
+.subnav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){.subnav{position:sticky;top:61px;z-index:20}}
+.subnav button{flex:none}
+.bagua{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:800px){.bagua{grid-template-columns:minmax(0,1fr)}}
+.bagua svg{width:100%;max-width:520px;height:auto;display:block;margin:auto}
+.tri{cursor:pointer}
+.tri:hover rect,.tri.sel rect{fill:var(--gold)}
+.tri:focus{outline:none}
+.tri:focus-visible circle{stroke:var(--gold);stroke-width:3}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px;margin:12px 0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+.hx{display:inline-flex;flex-direction:column;gap:5px;width:56px}
+.hx i{display:block;height:7px;background:var(--forest-ink);border-radius:2px}
+.hx i.y{background:linear-gradient(90deg,var(--forest-ink) 42%,transparent 42% 58%,var(--forest-ink) 58%)}
+.hx i.m{background:var(--gold)}
+.hx i.y.m{background:linear-gradient(90deg,var(--gold) 42%,transparent 42% 58%,var(--gold) 58%)}
+.hexgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.hexcell{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:14px 10px;text-align:center;color:var(--ink)}
+.hexcell:hover{border-color:var(--gold)}
+.hexcell .num{font-size:13px;color:var(--muted)}
+.hexcell .cn{font-family:"Noto Serif SC",serif;font-size:22px;color:var(--forest-ink);display:block;margin-top:8px}
+.hexcell .py{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--forest-ink)}
+td.cn{font-family:"Noto Serif SC",serif;font-size:20px}
+.calc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px}
+@media(max-width:780px){.calc{grid-template-columns:minmax(0,1fr)}}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.res>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.res .hx{width:64px;margin:10px auto}
+.res .cn{font-family:"Noto Serif SC",serif;font-size:24px;color:var(--forest-ink)}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:999px;background:var(--lav-soft);margin:2px}
+.relbox{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--sage-soft)}
+.work{font-size:14px;color:var(--muted);margin-top:10px}
+/* journal */
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.jcard{text-align:left;border:1px solid var(--line);border-radius:6px 22px 6px 22px;background:var(--card);padding:20px;color:var(--ink);position:relative;box-shadow:0 1px 0 var(--line);background-image:repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,var(--line) 60%,transparent) 29px 30px)}
+.jcard:hover{border-color:var(--gold)}
+.jcard h3{font-size:22px;margin-top:6px}
+.jmeta{font-size:13px;color:var(--muted)}
+.lock{position:absolute;top:14px;right:14px;font-size:13px;color:#6b5a8a;background:var(--lav-soft);border-radius:999px;padding:1px 9px}
+.feature-j{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:26px}
+@media(max-width:700px){.feature-j{grid-template-columns:minmax(0,1fr)}}
+.feature-j .jcard{background:var(--panel);border-width:1.5px;border-color:var(--gold)}
+.reader p{max-width:64ch}
+/* booking */
+.svc{display:flex;flex-direction:column}
+.svc .meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:10px 0 16px}
+.svc .meta dt{color:var(--muted)}
+.svc .meta dd{margin:0}
+.svc .price{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--forest-ink);white-space:nowrap}
+.svc .btn{margin-top:auto;align-self:flex-start}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;list-style:none;padding:0}
+.steps li{padding:6px 14px;border-radius:999px;background:var(--line);font-size:14px}
+.steps li.on{background:var(--forest);color:#f6f1e7}
+.steps li.done{background:var(--sage);color:#22301f}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px;color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--forest-ink);background:var(--sage-soft)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.day{flex:none;min-width:84px;min-height:64px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px}
+.day[aria-pressed=true]{border-color:var(--forest-ink);background:var(--forest);color:#f6f1e7}
+.day:disabled{opacity:.4;cursor:not-allowed}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.slots button{min-height:44px;white-space:nowrap}
+.slots button:disabled{text-decoration:line-through;opacity:.45}
+.field{margin-bottom:16px}
+.err{color:#a3442f;font-size:14px;margin-top:4px}
+.notice{border-left:4px solid var(--gold);background:var(--panel);padding:14px 18px;border-radius:0 14px 14px 0;margin:14px 0}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:30px}
+.testi{border:1.5px dashed var(--line);border-radius:20px;padding:22px;color:var(--muted);text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+footer{background:var(--forest);color:#e9e3d3;padding:40px max(5vw,16px) 30px}
+footer a{color:#f6f1e7}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1240px;margin:auto}
+@media(max-width:700px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+.companion{width:84px;height:84px;float:right;margin:0 0 10px 16px;color:var(--brown)}
+.portrait{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;overflow:hidden;border:6px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.portrait svg{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="s-wands" viewBox="0 0 24 24"><path d="M12 22V3" stroke-width="2"/><path d="M12 8c-3-.5-4.5-2.5-4.5-4.5 2.2 0 4.2 1.5 4.5 4.5zM12 12c3-.5 4.5-2.5 4.5-4.5-2.2 0-4.2 1.5-4.5 4.5zM12 16c-3-.5-4.5-2.5-4.5-4.5 2.2 0 4.2 1.5 4.5 4.5z"/></symbol>
+<symbol id="s-cups" viewBox="0 0 24 24"><path d="M5.5 3.5h13c0 5.5-2.8 8.5-6.5 8.5s-6.5-3-6.5-8.5zM12 12v6.5M8 20.5h8"/><path d="M8 6.5c1 .8 2.5 1 4 1s3-.2 4-1" opacity=".6"/></symbol>
+<symbol id="s-swords" viewBox="0 0 24 24"><path d="M12 2l2 3v10.5h-4V5zM6.5 15.5h11M12 15.5V22"/></symbol>
+<symbol id="s-pentacles" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 5L16.1 17.7L5.3 9.8H18.7L7.9 17.7Z"/></symbol>
+<symbol id="m-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="m-moon" viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6.5 14.5A7.5 7.5 0 0 1 15 3z"/></symbol>
+<symbol id="m-star" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.6 7 .4-5.4 4.5 1.8 6.9L12 17l-6 3.9 1.8-6.9-5.4-4.5 7-.4z"/></symbol>
+<symbol id="m-crown" viewBox="0 0 24 24"><path d="M3 18l1.6-10 4.4 4.5L12 5l3 7.5L19.4 8 21 18zM3 21h18"/></symbol>
+<symbol id="m-flame" viewBox="0 0 24 24"><path d="M12 2c4 5 6.5 8 6.5 12a6.5 6.5 0 0 1-13 0c0-3 1.6-5 3.2-7 .8 2 1.8 3 3.3 3.3C12 7.6 11 5 12 2z"/></symbol>
+<symbol id="m-leaf" viewBox="0 0 24 24"><path d="M4 20C4 9.5 10.5 4 20 4c0 9.5-5.5 16-16 16zM4 20L14.5 9.5"/></symbol>
+<symbol id="m-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></symbol>
+<symbol id="m-lantern" viewBox="0 0 24 24"><path d="M9 3h6M12 1v2M8 6h8l-1 11H9zM8 6c0-1.6 1.8-3 4-3s4 1.4 4 3M10 20h4M12 17v3"/><circle cx="12" cy="11.5" r="1.8"/></symbol>
+<symbol id="m-scales" viewBox="0 0 24 24"><path d="M12 3v17M5 7h14M5 7l-3 6h6zM19 7l-3 6h6zM8 21h8"/></symbol>
+<symbol id="m-mountain" viewBox="0 0 24 24"><path d="M2 20l7-12.5 4 6 3-4.5 6 11z"/></symbol>
+<symbol id="m-bolt" viewBox="0 0 24 24"><path d="M13.5 2L5 14h6l-1.5 8L19 10h-6z"/></symbol>
+<symbol id="m-heart" viewBox="0 0 24 24"><path d="M12 20.5C5.5 15.5 2.5 12 2.5 8.5a4.8 4.8 0 0 1 9.5-1 4.8 4.8 0 0 1 9.5 1c0 3.5-3 7-9.5 12z"/></symbol>
+<symbol id="m-infinity" viewBox="0 0 24 24"><path d="M6.5 8.5a3.5 3.5 0 1 0 0 7c3.5 0 7.5-7 11-7a3.5 3.5 0 1 1 0 7c-3.5 0-7.5-7-11-7z"/></symbol>
+<symbol id="m-wreath" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9"/><path d="M5.8 8l-2-1M5.6 12H3.4M5.8 16l-2 1M18.2 8l2-1M18.4 12h2.2M18.2 16l2 1"/></symbol>
+<symbol id="m-drop" viewBox="0 0 24 24"><path d="M12 2.5c4 6 6.5 9 6.5 12.2a6.5 6.5 0 0 1-13 0C5.5 11.5 8 8.5 12 2.5z"/></symbol>
+<symbol id="m-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4c-2-3-1.2-6 0-6.6 1.2.6 2 3.6 0 6.6zM14.6 12c3-2 6-1.2 6.6 0-.6 1.2-3.6 2-6.6 0zM12 14.6c2 3 1.2 6 0 6.6-1.2-.6-2-3.6 0-6.6zM9.4 12c-3 2-6 1.2-6.6 0 .6-1.2 3.6-2 6.6 0z"/></symbol>
+<symbol id="m-key" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12h10M18 12v3.5M21 12v2.5"/></symbol>
+<symbol id="m-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="fern" viewBox="0 0 60 120"><path d="M30 120C30 80 28 40 32 2" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor"><path d="M30 104c-14-2-22-8-26-14 10 0 20 4 26 14zM31 96c14-2 22-8 26-14-10 0-20 4-26 14zM30 84c-12-2-19-7-22-12 9 0 17 3 22 12zM31 76c12-2 19-7 22-12-9 0-17 3-22 12zM30 64c-10-2-16-6-18-10 7 0 14 3 18 10zM31 56c10-2 16-6 18-10-7 0-14 3-18 10zM31 44c-8-1-12-5-14-8 6 0 11 2 14 8zM31 38c8-1 12-5 14-8-6 0-11 2-14 8zM31 26c-6-1-9-4-10-6 4 0 8 2 10 6zM32 20c6-1 9-4 10-6-4 0-8 2-10 6z"/></g></symbol>
+<symbol id="owl" viewBox="0 0 80 80"><path d="M20 70C14 52 16 26 26 18l-2-10 10 7c4-1 8-1 12 0l10-7-2 10c10 8 12 34 6 52z" fill="currentColor" opacity=".9"/><circle cx="31" cy="32" r="8" fill="#F6F1E7"/><circle cx="49" cy="32" r="8" fill="#F6F1E7"/><circle cx="31" cy="32" r="3.5" fill="#2c2a24"/><circle cx="49" cy="32" r="3.5" fill="#2c2a24"/><path d="M37 40l3 5 3-5z" fill="#C5A46D"/><path d="M28 52c4 3 8 4 12 4s8-1 12-4M30 60c3 2 6 3 10 3s7-1 10-3" stroke="#F6F1E7" stroke-width="1.6" fill="none" opacity=".6"/><path d="M8 72h64" stroke="#8B7355" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="deer" viewBox="0 0 80 80"><path d="M22 74V50c-6-2-8-8-6-14l6-6c-2-4-1-8 2-10l2 6 4-2-2-8 5 5c4 1 6 5 5 9l-2 4h22c8 0 12 6 12 14v26h-5V56l-4 6v12h-5V60H34v14h-5V58l-2 2v14z" fill="currentColor"/><path d="M26 18l-4-10M26 14l-8-2M30 16l4-10M31 12l7-1" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="27" cy="31" r="1.6" fill="#F6F1E7"/></symbol>
+<symbol id="rabbit" viewBox="0 0 80 80"><ellipse cx="44" cy="56" rx="22" ry="16" fill="currentColor"/><circle cx="24" cy="44" r="11" fill="currentColor"/><path d="M20 36c-6-12-6-24-1-26 4 2 5 14 4 26zM27 35c0-13 3-24 8-24 3 3 0 15-4 25z" fill="currentColor"/><circle cx="66" cy="52" r="5" fill="#F6F1E7"/><circle cx="21" cy="42" r="1.8" fill="#2c2a24"/><path d="M10 73h62" stroke="#8B7355" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="cat" viewBox="0 0 80 80"><path d="M24 74c-4-16-2-30 6-38-3-6-3-14 0-20l2-8 6 8h8l6-8 2 8c3 6 3 14 0 20 8 8 10 22 6 38z" fill="#2b2a2e"/><path d="M58 70c12 0 16-12 10-20" stroke="#2b2a2e" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="35" cy="24" rx="2.6" ry="3.4" fill="#C5A46D"/><ellipse cx="49" cy="24" rx="2.6" ry="3.4" fill="#C5A46D"/></symbol>
+</defs>
+</svg>
+
+<header>
+<div class="bar">
+<a class="brand" href="#home" aria-label="Moss & Moon Library home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#344E41"/><path d="M24 9a11 11 0 1 0 8 17A9 9 0 0 1 24 9z" fill="#C5A46D"/><path d="M8 30c4-4 8-5 12-3s8 1 12-2" stroke="#A3B18A" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="en">Moss &amp; Moon</span><span class="zh">苔与月</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="main" id="nav">
+<a href="#home"><span class="en">Home</span><span class="zh">首页</span></a>
+<a href="#tarot"><span class="en">Tarot Library</span><span class="zh">塔罗图书馆</span></a>
+<a href="#meihua"><span class="en">Mei Hua Yi Shu</span><span class="zh">梅花易数</span></a>
+<a href="#journal"><span class="en">Learning Journal</span><span class="zh">学习手记</span></a>
+<a href="#booking"><span class="en">Readings &amp; Booking</span><span class="zh">解读与预约</span></a>
+<a href="#about"><span class="en">About Me</span><span class="zh">关于我</span></a>
+</nav>
+<button class="lang" id="lang" aria-label="Switch language">中文</button>
+</div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+<div class="hero">
+<svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#C5A46D" stop-opacity=".55"/><stop offset="1" stop-color="#C5A46D" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="600" fill="url(#sky)"/>
+<g id="stars"></g>
+<path d="M820 70l40 30 46-8 30 40 50-10" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".6"/>
+<circle cx="1010" cy="125" r="80" fill="url(#glow)"/>
+<circle cx="1010" cy="125" r="44" fill="var(--moon)"/>
+<circle cx="996" cy="114" r="7" fill="#e6dcbf" opacity=".8"/><circle cx="1022" cy="138" r="5" fill="#e6dcbf" opacity=".8"/>
+<path d="M0 430C160 380 300 400 430 370s300-70 470-40 230 30 300 20V600H0z" fill="var(--hill1)"/>
+<g fill="var(--trunk)"><path d="M1130 600V180c0-20 10-40 14-60h18c-4 20 2 40 2 60v420z"/><path d="M640 600V300c0-14 6-26 8-36h12c-2 10 2 22 2 36v300z" opacity=".55"/></g>
+<g fill="var(--canopy)"><circle cx="1150" cy="140" r="70"/><circle cx="1095" cy="185" r="55"/><circle cx="1190" cy="210" r="60"/><circle cx="655" cy="270" r="44" opacity=".55"/><circle cx="625" cy="300" r="34" opacity=".55"/></g>
+<path d="M1100 210c-40 20-70 20-100 40" stroke="var(--trunk)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<line x1="1040" y1="236" x2="1040" y2="262" stroke="var(--brown)" stroke-width="2"/>
+<circle cx="1040" cy="282" r="34" fill="url(#glow)"/>
+<g transform="translate(1028 260)" fill="#C5A46D" stroke="#8B7355" stroke-width="1.5"><path d="M2 4h20l-2 26H4z"/><path d="M0 4h24M5 30h14" stroke-width="2.5"/><circle cx="12" cy="17" r="4" fill="#fff3d0" stroke="none"/></g>
+<path d="M0 500C200 460 380 480 560 455s380-40 640-10V600H0z" fill="var(--hill2)"/>
+<path d="M0 560c260-40 520-30 760-46s330 10 440 6V600H0z" fill="var(--ground)"/>
+<g color="var(--canopy)"><use href="#fern" x="560" y="440" width="60" height="120"/><use href="#fern" x="600" y="470" width="44" height="90"/><use href="#fern" x="1060" y="450" width="70" height="140"/><use href="#fern" x="40" y="480" width="44" height="90" opacity=".7"/></g>
+<!-- tarot card leaning -->
+<g transform="translate(668 432) rotate(-10)"><rect width="54" height="88" rx="6" fill="var(--card)" stroke="#C5A46D" stroke-width="2"/><rect x="5" y="5" width="44" height="78" rx="4" fill="none" stroke="#A3B18A"/><use href="#m-star" x="15" y="30" width="24" height="24" fill="none" stroke="#C5A46D" stroke-width="1.6"/></g>
+<!-- stump with bagua -->
+<path d="M740 560v-62c0-6 10-10 40-10s40 4 40 10v62z" fill="var(--trunk)"/>
+<ellipse cx="780" cy="488" rx="40" ry="10" fill="#c9b08a"/>
+<g transform="translate(780 486) scale(1 .28)"><circle r="30" fill="none" stroke="#344E41" stroke-width="5"/><path d="M0-22a22 22 0 0 1 0 44 11 11 0 0 1 0-22 11 11 0 0 0 0-22z" fill="#344E41"/></g>
+<!-- mushrooms -->
+<g><path d="M850 560v-22h8v22z" fill="#efe6d2"/><path d="M836 540c0-14 10-22 18-22s18 8 18 22z" fill="#b46a4e"/><circle cx="848" cy="530" r="2.4" fill="#f6f1e7"/><circle cx="860" cy="534" r="2" fill="#f6f1e7"/><path d="M878 562v-14h6v14z" fill="#efe6d2"/><path d="M870 550c0-9 6-14 11-14s11 5 11 14z" fill="#C5A46D"/></g>
+<!-- rabbit -->
+<g transform="translate(560 500)"><ellipse cx="44" cy="40" rx="30" ry="21" fill="#c9b49a"/><circle cx="16" cy="26" r="15" fill="#c9b49a"/><path d="M10 15C2 0 2-18 8-20c6 3 7 18 5 34zM19 13c0-17 4-30 10-30 4 4 0 20-5 32z" fill="#c9b49a"/><path d="M11 10C7 0 7-12 9-14c3 3 3 12 3 22z" fill="#e8c9c0"/><circle cx="76" cy="36" r="6" fill="#f6f1e7"/><circle cx="11" cy="24" r="2.4" fill="#2c2a24"/></g>
+<!-- fox -->
+<g transform="translate(910 556)">
+<path d="M20-8C70-2 104-28 96-74 86-46 64-34 30-30z" fill="var(--fox)"/><path d="M96-74c4 18-2 36-20 46 12-14 18-28 20-46z" fill="#f6f1e7"/>
+<path d="M-28 0C-42-30-40-80-12-110c18-14 40-8 46 16 8 32 2 74-12 94z" fill="var(--fox)"/>
+<path d="M-6-96c-8 20-8 50 0 80 6-30 8-56 0-80z" fill="#f3e6cf"/>
+<path d="M-40-118c-6-18 6-34 24-36l6-28 14 26c14 4 20 18 16 34l-6 10c-16 6-36 6-54-6z" fill="var(--fox)"/>
+<path d="M-40-118l-30 4 30 14c10 2 20 0 26-6z" fill="#f3e6cf"/><circle cx="-70" cy="-114" r="3.4" fill="#2c2a24"/>
+<path d="M-24-124c3-3 7-3 9 0" stroke="#2c2a24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M2-158l4-20 9 22z" fill="#5a3d2b"/>
+</g>
+<!-- black cat -->
+<g transform="translate(1040 560)"><path d="M-30 0c-6-26-2-52 12-66-4-10-4-22 0-32l3-14 10 13h14l10-13 3 14c4 10 4 22 0 32 14 14 18 40 12 66z" fill="#2b2a2e"/><path d="M34-6c22 0 28-22 18-36" stroke="#2b2a2e" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="-8" cy="-80" rx="3.4" ry="4.6" fill="#C5A46D"/><ellipse cx="14" cy="-80" rx="3.4" ry="4.6" fill="#C5A46D"/></g>
+<!-- wildflowers -->
+<g id="flowers"></g>
+</svg>
+<div class="txt">
+<p class="hand"><span class="en">a forest library for curious hearts</span><span class="zh">给好奇之心的森林图书馆</span></p>
+<h1><span class="en">Where Nature Meets Intuition</span><span class="zh">自然与直觉相遇之处</span></h1>
+<p><span class="en">Exploring Tarot, Ancient Chinese Wisdom, and the Art of Understanding Life.</span><span class="zh">探索塔罗、中国古典智慧，以及理解生活的艺术。</span></p>
+<div class="ctas"><a class="btn" href="#tarot"><span class="en">Explore the Library</span><span class="zh">走进图书馆</span></a><a class="btn ghost" href="#booking"><span class="en">Book a Reading</span><span class="zh">预约解读</span></a></div>
+</div>
+</div>
+
+<div class="band">
+<div class="wrap">
+<div class="grid3" id="features"></div>
+</div>
+</div>
+
+<div class="band tint">
+<div class="wrap daily">
+<button class="flip" id="dailyFlip" aria-label="Reveal today's card"><span class="in"><span class="f" id="dailyBack"></span><span class="b" id="dailyFront"></span></span></button>
+<div class="copy">
+<p class="hand"><span class="en">daily inspiration</span><span class="zh">每日一张</span></p>
+<h2><span class="en">Today's card</span><span class="zh">今日之牌</span></h2>
+<div id="dailyText"><p><span class="en">Take a breath, think of your day, and tap the card to turn it over. You'll get one card and one question to sit with.</span><span class="zh">深呼吸，想一想今天，然后点一下牌把它翻开。你会得到一张牌和一个可以慢慢思考的问题。</span></p></div>
+<div class="row"><button class="btn" id="dailyBtn"><span class="en">Reveal a card</span><span class="zh">翻开一张</span></button><button class="btn ghost" id="dailyAgain" hidden><span class="en">Draw again</span><span class="zh">再抽一次</span></button></div>
+</div>
+</div>
+</div>
+
+<div class="band">
+<div class="wrap">
+<div class="row" style="justify-content:space-between;align-items:end;margin-bottom:18px"><h2 style="margin:0"><span class="en">From the field notebook</span><span class="zh">手记精选</span></h2><a href="#journal" class="btn ghost"><span class="en">All journal entries</span><span class="zh">全部手记</span></a></div>
+<span class="sample"><span class="en">Sample entries</span><span class="zh">示例内容</span></span>
+<div class="jgrid" id="homeJournal"></div>
+</div>
+</div>
+
+<div class="band deep">
+<div class="wrap grid2" style="align-items:center">
+<div><svg viewBox="0 0 80 80" style="width:140px;height:140px;color:#A3B18A" aria-hidden="true"><use href="#owl"/></svg></div>
+<div>
+<h2><span class="en">A student first, a reader second</span><span class="zh">先是学生，后是解读者</span></h2>
+<p><span class="en">I'm learning two old languages of symbol: Tarot and Mei Hua Yi Shu. This library is where I keep my notes, test my understanding in public, and offer gentle, reflective readings. I don't claim to know your future. I can help you look at your question from a few more angles.</span><span class="zh">我正在学习两种古老的象征语言：塔罗与梅花易数。这个图书馆收藏我的笔记，让我公开检验自己的理解，也提供温和、反思式的解读。我不声称知道你的未来，但可以陪你从更多角度看待你的问题。</span></p>
+<a class="btn gold" href="#about"><span class="en">Read my story</span><span class="zh">我的故事</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ TAROT ============ -->
+<section class="view" id="v-tarot" hidden>
+<div class="band tint">
+<div class="wrap grid2" style="align-items:end">
+<div>
+<h1><span class="en">Tarot Library</span><span class="zh">塔罗图书馆</span></h1>
+<p><span class="en">All 78 cards from the original Rider-Waite-Smith deck, illustrated by Pamela Colman Smith (1909, public domain). Tap a card to flip it and see its meanings; open its study page for symbolism, love, career and relationship readings, and my notes.</span><span class="zh">全部78张牌，采用原版韦特塔罗（1909年，Pamela Colman Smith 绘，公有领域）。点击牌面翻转查看含义；打开学习页可看象征、爱情、事业与人际解读，以及我的笔记。</span></p>
+</div>
+<div class="panel">
+<h3 style="margin-bottom:6px"><span class="en">Study progress</span><span class="zh">学习进度</span></h3>
+<div id="progress"></div>
+<div class="row" style="justify-content:space-between;margin-top:8px"><span class="small" id="progNote"></span><button class="chip" id="resetProg"><span class="en">Reset progress</span><span class="zh">重置进度</span></button></div>
+</div>
+</div>
+</div>
+<div class="band" style="padding-top:20px">
+<div class="wrap">
+<div class="filters" role="group" aria-label="Filter cards">
+<input id="cardSearch" type="search" placeholder="Search cards or keywords" aria-label="Search cards">
+<span id="cardFilters" class="row"></span>
+<button class="chip" id="flipAll" aria-pressed="false" style="margin-left:auto"><span class="en">Show all meanings</span><span class="zh">全部翻面</span></button>
+</div>
+<div class="cardgrid" id="cardGrid"></div>
+<p class="small" id="cardEmpty" hidden><span class="en">No cards match. Try a different word.</span><span class="zh">没有符合的牌，换个关键词试试。</span></p>
+</div>
+</div>
+<div class="band tint" id="spreads">
+<div class="wrap">
+<h2><span class="en">Spread practice table</span><span class="zh">牌阵练习桌</span></h2>
+<p><span class="en">Choose a layout, draw cards at random, then tap a card to study it in its position.</span><span class="zh">选择一个牌阵，随机抽牌，再点击每张牌在对应位置中学习。</span></p>
+<div class="row" id="spreadPick" style="margin-bottom:16px"></div>
+<div class="grid2" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+<div class="scroll"><div class="spreadbox" id="spreadBox"></div></div>
+<div>
+<div class="row" style="margin-bottom:10px"><button class="btn" id="drawBtn"><span class="en">Draw cards</span><span class="zh">抽牌</span></button><button class="btn ghost" id="clearBtn"><span class="en">Clear</span><span class="zh">清空</span></button></div>
+<label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="allowRev" checked style="width:auto"> <span class="en">Include reversals</span><span class="zh">包含逆位</span></label>
+<ol class="poslist" id="posList"></ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ MEI HUA ============ -->
+<section class="view" id="v-meihua" hidden>
+<div class="band tint">
+<div class="wrap grid2" style="align-items:center">
+<div>
+<h1><span class="en">Mei Hua Yi Shu</span><span class="zh">梅花易数</span></h1>
+<p><span class="en">Plum Blossom Numerology (méi huā yì shù) is a method of casting I Ching hexagrams from numbers, time or things you notice, traditionally credited to the Song-dynasty scholar Shao Yong (邵雍). It reads the relationship between trigrams through Yin-Yang and the Five Elements.</span><span class="zh">梅花易数相传为宋代邵雍所创，以数字、时间或所见之物起卦，借阴阳与五行解读卦与卦之间的关系。</span></p>
+<p class="small"><span class="en">These are study notes from an ongoing learner, cross-checked against classical sources where I can.</span><span class="zh">以下为持续学习中的笔记，尽可能对照古籍校核。</span></p>
+</div>
+<div class="panel" style="text-align:center"><svg viewBox="0 0 200 200" style="width:min(240px,100%);height:auto" aria-hidden="true" id="introYY"></svg></div>
+</div>
+</div>
+<div class="subnav" id="mhNav"></div>
+
+<div class="band" id="mh-yy">
+<div class="wrap grid2">
+<div>
+<h2><span class="en">Yin-Yang and the Five Elements</span><span class="zh">阴阳与五行</span></h2>
+<p><span class="en">Yin (阴) and Yang (阳) are not good and bad but two qualities in motion: receptive and active, still and moving. In a hexagram, a broken line is yin and a solid line is yang.</span><span class="zh">阴与阳并非好坏，而是流动中的两种性质：承受与主动、静与动。在卦中，断线为阴，实线为阳。</span></p>
+<p><span class="en">The Five Elements (五行 wǔ xíng) describe how things feed and check each other. Solid arrows show the generating cycle (相生); dashed lines show the controlling cycle (相克). Tap an element.</span><span class="zh">五行描述万物如何相互滋生与制约。实线箭头为相生，虚线为相克。点击某一行查看。</span></p>
+<div class="panel" id="elInfo"></div>
+</div>
+<div><svg viewBox="0 0 340 340" id="wuxing" style="width:100%;max-width:420px;height:auto;display:block;margin:auto" role="img" aria-label="Five elements cycles"></svg></div>
+</div>
+</div>
+
+<div class="band tint" id="mh-bagua">
+<div class="wrap">
+<h2><span class="en">The Eight Trigrams (八卦)</span><span class="zh">八卦</span></h2>
+<p><span class="en">Each trigram is three lines read from the bottom up. South is at the top, as in traditional diagrams. Mei Hua uses the Early Heaven numbers (先天数) for casting. Tap a trigram.</span><span class="zh">每卦三爻，自下而上读。依传统图式上南下北。梅花易数起卦用先天数。点击任一卦。</span></p>
+<div class="row" style="margin-bottom:14px" id="baguaOrder"></div>
+<div class="bagua">
+<svg viewBox="0 0 440 440" id="baguaSvg" role="group" aria-label="Bagua diagram"></svg>
+<div class="panel" id="triInfo" aria-live="polite"></div>
+</div>
+</div>
+</div>
+
+<div class="band" id="mh-hex">
+<div class="wrap">
+<h2><span class="en">The 64 Hexagrams (六十四卦)</span><span class="zh">六十四卦</span></h2>
+<p><span class="en">Every hexagram is an upper trigram over a lower trigram, numbered in the King Wen sequence. Search by number, character, pinyin or English, or filter by trigram.</span><span class="zh">每一卦由上卦与下卦组成，按文王卦序编号。可按卦序、汉字、拼音或英文搜索，或按上下卦筛选。</span></p>
+<div class="filters">
+<input id="hexSearch" type="search" placeholder="Search: 11, 泰, tai, peace" aria-label="Search hexagrams">
+<select id="hexUp" aria-label="Upper trigram" style="max-width:170px"></select>
+<select id="hexLo" aria-label="Lower trigram" style="max-width:170px"></select>
+</div>
+<div class="hexgrid" id="hexGrid"></div>
+</div>
+</div>
+
+<div class="band tint" id="mh-stems">
+<div class="wrap">
+<h2><span class="en">Heavenly Stems and Earthly Branches</span><span class="zh">天干地支</span></h2>
+<p><span class="en">The ten stems and twelve branches mark years, months, days and hours. In the time method, the branch numbers below are what you add.</span><span class="zh">十天干与十二地支用于纪年、月、日、时。时间起卦时，所加的就是下表中的地支序数。</span></p>
+<div class="grid2">
+<div class="scroll"><table><thead><tr><th><span class="en">Stem</span><span class="zh">天干</span></th><th>Pinyin</th><th><span class="en">Element</span><span class="zh">五行</span></th></tr></thead><tbody id="stems"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>#</th><th><span class="en">Branch</span><span class="zh">地支</span></th><th><span class="en">Animal</span><span class="zh">生肖</span></th><th><span class="en">Element</span><span class="zh">五行</span></th><th><span class="en">Hours</span><span class="zh">时辰</span></th></tr></thead><tbody id="branches"></tbody></table></div>
+</div>
+</div>
+</div>
+
+<div class="band" id="mh-calc">
+<div class="wrap">
+<h2><span class="en">Casting a hexagram</span><span class="zh">起卦</span></h2>
+<p><span class="en">Two classic methods. Each number is divided by 8 for a trigram (remainder 0 counts as 8) and the moving line comes from dividing by 6. The result gives the primary (本卦), nuclear (互卦) and changed (变卦) hexagrams, and the Ti-Yong (体用) relationship.</span><span class="zh">两种经典起卦法。数除以八取余得卦（余零作八），除以六取余得动爻。结果包括本卦、互卦、变卦，以及体用生克关系。</span></p>
+<div class="calc">
+<div class="panel">
+<div class="row" style="margin-bottom:14px" id="calcMode"></div>
+<div id="numIn">
+<div class="field"><label for="n1"><span class="en">First number (upper)</span><span class="zh">第一个数（上卦）</span></label><input id="n1" type="number" min="1" value="5" inputmode="numeric"></div>
+<div class="field"><label for="n2"><span class="en">Second number (lower)</span><span class="zh">第二个数（下卦）</span></label><input id="n2" type="number" min="1" value="3" inputmode="numeric"></div>
+</div>
+<div id="timeIn" hidden>
+<div class="field"><label for="yb"><span class="en">Year branch</span><span class="zh">年支</span></label><select id="yb"></select></div>
+<div class="field"><label for="lm"><span class="en">Lunar month</span><span class="zh">农历月</span></label><input id="lm" type="number" min="1" max="12" value="10"></div>
+<div class="field"><label for="ld"><span class="en">Lunar day</span><span class="zh">农历日</span></label><input id="ld" type="number" min="1" max="30" value="6"></div>
+<div class="field"><label for="hb"><span class="en">Hour branch</span><span class="zh">时支</span></label><select id="hb"></select></div>
+<p class="small"><span class="en">Year and hour are preset from today's date and your clock. Look up the lunar month and day in a lunar calendar; the values shown are an example.</span><span class="zh">年支与时支已按今天日期和你的时钟预设。农历月日请查阅农历，当前数值仅为示例。</span></p>
+</div>
+</div>
+<div id="calcOut" aria-live="polite"></div>
+</div>
+</div>
+</div>
+
+<div class="band tint" id="mh-read">
+<div class="wrap grid2">
+<div>
+<h2><span class="en">Reading a hexagram</span><span class="zh">解卦的思路</span></h2>
+<ol>
+<li><span class="en"><b>Find Ti and Yong.</b> The trigram holding the moving line is Yong (用), the situation; the other is Ti (体), the asker.</span><span class="zh"><b>分体用。</b>有动爻的为用卦，代表事；无动爻的为体卦，代表问者。</span></li>
+<li><span class="en"><b>Compare their elements.</b> Yong feeding Ti, or sharing its element, is traditionally favourable; Yong controlling Ti asks for care.</span><span class="zh"><b>看生克。</b>用生体或比和多为吉，用克体则宜谨慎。</span></li>
+<li><span class="en"><b>Read the story.</b> Primary shows the start, nuclear the hidden middle, changed the direction.</span><span class="zh"><b>看过程。</b>本卦为始，互卦为中间隐情，变卦为趋势。</span></li>
+<li><span class="en"><b>Check the line text.</b> The moving line's text in the I Ching adds detail.</span><span class="zh"><b>参爻辞。</b>动爻之爻辞补充细节。</span></li>
+<li><span class="en"><b>Return to the question.</b> Translate symbols into practical, kind suggestions.</span><span class="zh"><b>回到问题。</b>把象转化为具体而温和的建议。</span></li>
+</ol>
+</div>
+<div class="panel">
+<p class="hand"><span class="en">example reading, from my notes</span><span class="zh">笔记中的示例</span></p>
+<h3><span class="en">Numbers 5 and 3: 家人 → 小畜</span><span class="zh">数字五与三：家人之小畜</span></h3>
+<p><span class="en">Upper 巽 (5), lower 离 (3), moving line 8 ÷ 6 remainder 2. Primary Family (37), nuclear Before Completion (64), changed Small Taming (9). The moving line is in the lower trigram, so 离 fire is Yong and 巽 wood is Ti. Wood feeds fire: energy flows out from the asker. Read as: the plan is workable but will quietly drain you; gather resources first.</span><span class="zh">上巽（五），下离（三），动爻八除六余二。本卦家人（三十七），互卦未济（六十四），变卦小畜（九）。动爻在下卦，故离火为用，巽木为体。木生火，体生用，力量外泄。可解为：计划可行，但会悄悄消耗心力，宜先蓄积。</span></p>
+<button class="btn ghost" id="loadExample"><span class="en">Load this example in the calculator</span><span class="zh">在起卦器中载入此例</span></button>
+<p class="small" style="margin-top:10px"><span class="en">Sample study case, shared with permission from a study partner.</span><span class="zh">示例学习案例。</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section class="view" id="v-journal" hidden>
+<div class="band tint">
+<div class="wrap">
+<p class="hand"><span class="en">field notes, pressed flowers and half-formed ideas</span><span class="zh">田野笔记、压花与未成形的想法</span></p>
+<h1><span class="en">Learning Journal</span><span class="zh">学习手记</span></h1>
+<p><span class="en">Articles, practice logs, case studies and daily card reflections. Private notes are only visible here in my own view.</span><span class="zh">文章、练习记录、案例与每日一牌的反思。私密笔记只在我自己的视图中可见。</span></p>
+</div>
+</div>
+<div class="band" style="padding-top:24px">
+<div class="wrap">
+<span class="sample"><span class="en">Sample entries for preview</span><span class="zh">预览用示例内容</span></span>
+<div class="feature-j" id="featJ"></div>
+<div class="filters">
+<input id="jSearch" type="search" placeholder="Search notes and tags" aria-label="Search journal">
+<span class="row" id="jCats"></span>
+<label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="showPriv" checked style="width:auto"> <span class="en">Show private notes (owner view)</span><span class="zh">显示私密笔记（本人视图）</span></label>
+</div>
+<div class="jgrid" id="jGrid"></div>
+<p class="small" id="jEmpty" hidden><span class="en">Nothing here yet for that search.</span><span class="zh">没有找到相关笔记。</span></p>
+<details style="margin-top:28px" id="newNote">
+<summary><span class="en">Write a new note</span><span class="zh">写一篇新笔记</span></summary>
+<form id="noteForm" class="panel" style="margin-top:12px">
+<div class="grid2" style="gap:16px">
+<div class="field"><label for="ntTitle"><span class="en">Title</span><span class="zh">标题</span></label><input id="ntTitle" required></div>
+<div class="field"><label for="ntCat"><span class="en">Category</span><span class="zh">分类</span></label><select id="ntCat"></select></div>
+<div class="field"><label for="ntTags"><span class="en">Tags, comma separated</span><span class="zh">标签，用逗号分隔</span></label><input id="ntTags"></div>
+<div class="field"><label for="ntVis"><span class="en">Visibility</span><span class="zh">可见性</span></label><select id="ntVis"><option value="private">Private · 私密</option><option value="public">Public · 公开</option></select></div>
+</div>
+<div class="field"><label for="ntBody"><span class="en">Note</span><span class="zh">内容</span></label><textarea id="ntBody" required></textarea></div>
+<button class="btn" type="submit"><span class="en">Save note</span><span class="zh">保存</span></button>
+<p class="small" style="margin-top:10px"><span class="en">Saved only in this browser. Publishing for real needs a site backend.</span><span class="zh">仅保存在本浏览器中。真正发布需要网站后台。</span></p>
+</form>
+</details>
+</div>
+</div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="view" id="v-booking" hidden>
+<div class="band tint">
+<div class="wrap grid2" style="align-items:center">
+<div>
+<h1><span class="en">Readings &amp; Booking</span><span class="zh">解读与预约</span></h1>
+<p><span class="en">A reading with me is a quiet conversation: we look at your question through cards or hexagrams and see what it opens up. You leave with perspectives and questions, not verdicts.</span><span class="zh">与我一起的解读是一场安静的对话：借由牌或卦看你的问题，看看它会打开什么。你带走的是视角与提问，而非定论。</span></p>
+</div>
+<div class="notice" style="margin:0"><b><span class="en">A gentle note</span><span class="zh">温馨说明</span></b><br><span class="en">Readings are reflective and interpretive. They are not guaranteed predictions, and they are not a substitute for medical, legal, financial or mental-health advice.</span><span class="zh">解读是反思性与诠释性的，并非确定的预言，也不能替代医疗、法律、财务或心理健康方面的专业建议。</span></div>
+</div>
+</div>
+<div class="band">
+<div class="wrap">
+<span class="sample"><span class="en">Prices are placeholders during my practice period</span><span class="zh">练习期间价格为占位</span></span>
+<div class="grid2" id="svcCards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+</div>
+</div>
+<div class="band tint" id="bookFlow">
+<div class="wrap" style="max-width:860px">
+<h2><span class="en">Request a session</span><span class="zh">提交预约</span></h2>
+<p class="small"><span class="en">Demo booking: availability is sample data and nothing is sent or charged.</span><span class="zh">演示预约：时段为示例数据，不会发送信息或收取费用。</span></p>
+<ol class="steps" id="steps"></ol>
+<div class="panel" id="stepBody"></div>
+</div>
+</div>
+<div class="band">
+<div class="wrap grid2">
+<div>
+<h2><span class="en">Questions</span><span class="zh">常见问题</span></h2>
+<div id="faq"></div>
+</div>
+<div>
+<h2><span class="en">Service boundaries</span><span class="zh">服务边界</span></h2>
+<ul id="bounds"></ul>
+<h3 style="margin-top:26px"><span class="en">Client words</span><span class="zh">来访者的话</span></h3>
+<div class="grid2" style="gap:14px">
+<div class="testi"><svg viewBox="0 0 80 80" style="width:46px;height:46px;margin:auto;color:var(--sage)"><use href="#rabbit"/></svg><span class="en">Space reserved for a client's words, shared with their permission.</span><span class="zh">此处留给来访者的话，经本人同意后分享。</span></div>
+<div class="testi"><svg viewBox="0 0 80 80" style="width:46px;height:46px;margin:auto;color:var(--lav)"><use href="#owl"/></svg><span class="en">No testimonials yet. I'll only post real ones.</span><span class="zh">暂无评价，只会发布真实反馈。</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="v-about" hidden>
+<div class="band tint">
+<div class="wrap grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center">
+<div class="portrait"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-label="Illustration placeholder">
+<rect width="400" height="500" fill="var(--sky2)"/><circle cx="290" cy="110" r="44" fill="var(--moon)"/>
+<path d="M0 360c90-40 210-50 400-20v160H0z" fill="var(--hill2)"/><path d="M0 420c120-30 260-20 400 0v80H0z" fill="var(--ground)"/>
+<g color="var(--canopy)"><use href="#fern" x="20" y="320" width="70" height="140"/><use href="#fern" x="320" y="330" width="60" height="120"/></g>
+<circle cx="200" cy="230" r="70" fill="none" stroke="#C5A46D" stroke-width="3" stroke-dasharray="6 8"/>
+<text x="200" y="224" text-anchor="middle" font-family="Caveat" font-size="28" fill="var(--gold-ink)">portrait</text><text x="200" y="254" text-anchor="middle" font-family="Caveat" font-size="22" fill="var(--gold-ink)">illustration</text>
+<g transform="translate(140 400) scale(1.1)"><use href="#cat" width="80" height="80" x="-40" y="-60"/></g>
+</svg></div>
+<div>
+<p class="hand"><span class="en">hello from the forest library</span><span class="zh">来自森林图书馆的问候</span></p>
+<h1><span class="en">A curious learner with a lantern</span><span class="zh">提灯的好奇学习者</span></h1>
+<p><span class="en">I'm a student of Tarot and Mei Hua Yi Shu. I came to both through curiosity: about symbols, about the old ways people have tried to make sense of change, and about the questions people carry around quietly.</span><span class="zh">我是塔罗与梅花易数的学生。我因好奇而走近二者：好奇符号，好奇古人如何理解变化，也好奇人们心里默默携带的问题。</span></p>
+<p class="small"><span class="en">The portrait above is a placeholder for a future illustration.</span><span class="zh">上方肖像为未来插画的占位。</span></p>
+</div>
+</div>
+</div>
+<div class="band">
+<div class="wrap grid2" id="aboutBlocks"></div>
+</div>
+<div class="band deep">
+<div class="wrap grid2" style="align-items:center">
+<div>
+<h2><span class="en">Say hello</span><span class="zh">打个招呼</span></h2>
+<p><span class="en">Questions about readings, study swaps, or just a favourite card? Write to me.</span><span class="zh">想问解读、交换学习心得，或只是聊聊喜欢的牌？欢迎来信。</span></p>
+<p><b><a href="mailto:yhzhang2517@gmail.com" style="color:#f6f1e7">yhzhang2517@gmail.com</a></b></p>
+<p class="small"><span class="en">Social links are placeholders for now.</span><span class="zh">社交链接暂为占位。</span></p>
+</div>
+<div class="row"><a class="btn gold" href="https://www.instagram.com/" rel="noopener">Instagram</a><a class="btn gold" href="https://www.xiaohongshu.com/" rel="noopener"><span class="en">Xiaohongshu</span><span class="zh">小红书</span></a><a class="btn gold" href="#booking"><span class="en">Book a reading</span><span class="zh">预约解读</span></a></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="cols">
+<div><div class="brand" style="color:#f6f1e7"><span class="en">Moss &amp; Moon Library</span><span class="zh">苔与月图书馆</span></div><p class="small" style="color:#cfd8bf"><span class="en">A study sanctuary for Tarot and Mei Hua Yi Shu.</span><span class="zh">塔罗与梅花易数的学习小屋。</span></p></div>
+<div><b><span class="en">Wander</span><span class="zh">漫游</span></b><br><a href="#tarot"><span class="en">Tarot Library</span><span class="zh">塔罗图书馆</span></a><br><a href="#meihua"><span class="en">Mei Hua Yi Shu</span><span class="zh">梅花易数</span></a><br><a href="#journal"><span class="en">Learning Journal</span><span class="zh">学习手记</span></a><br><a href="#booking"><span class="en">Readings &amp; Booking</span><span class="zh">解读与预约</span></a></div>
+<div><p class="small" style="color:#cfd8bf"><span class="en">Readings are for reflection and are not predictions or professional advice. Prices, testimonials and bookings on this site are placeholders or demos.</span><span class="zh">解读仅供反思，并非预言或专业建议。本站价格、评价与预约均为占位或演示。</span></p><p class="small" style="color:#cfd8bf"><span class="en">Contact</span><span class="zh">联系</span>: yhzhang2517@gmail.com</p><p class="small" style="color:#cfd8bf">© 2026 Moss &amp; Moon Library</p></div>
+</div>
+</footer>
+
+<div class="overlay" id="ov" hidden role="dialog" aria-modal="true" aria-label="Details"><div class="sheet"><button class="x" id="ovX" aria-label="Close">×</button><div id="ovBody"></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=(e,z)=>`<span class="en">${e}</span><span class="zh">${z}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('mm_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mm_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- language & nav ---------- */
+let lang=store.get('lang','en');
+const PH={cardSearch:['Search cards or keywords','搜索牌名或关键词'],jSearch:['Search notes and tags','搜索笔记与标签'],hexSearch:['Search: 11, 泰, tai, peace','搜索：11、泰、tai、peace']};
+function setLang(l){lang=l;document.body.classList.toggle('zh',l==='zh');document.documentElement.lang=l==='zh'?'zh-CN':'en';$('#lang').textContent=l==='zh'?'EN':'中文';for(const k in PH){const el=document.getElementById(k);if(el)el.placeholder=PH[k][l==='zh'?1:0]}store.set('lang',l)}
+$('#lang').addEventListener('click',()=>setLang(lang==='zh'?'en':'zh'));
+$('#burger').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
+const VIEWS=['home','tarot','meihua','journal','booking','about'];
+function route(){const v=(location.hash||'#home').slice(1);const cur=VIEWS.includes(v)?v:'home';$$('.view').forEach(s=>s.hidden=s.id!=='v-'+cur);$$('nav.main a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+cur));$$('nav.main a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));$('#nav').classList.remove('open');window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+/* ---------- tarot data ---------- */
+const MAJ=[
+['The Fool','愚人','leaf','new beginnings, trust, open road, play','hesitation, recklessness, fear of the leap','新的开始、信任、自由、好奇','犹豫、鲁莽、害怕迈步','A traveler at the cliff edge with a small dog and a white rose: innocence stepping into the unknown.','悬崖边的旅人、小狗与白玫瑰：以纯真踏入未知。','Meet love without a script.','不带剧本地相遇。','A fresh start or an untested idea.','新的起点或未经检验的想法。',"Say yes to beginner's mind.",'保持初学者之心。','Lightness and spontaneity with friends.','与朋友之间的轻松与随性。'],
+['The Magician','魔术师','infinity','skill, focus, resourcefulness, will','scattered energy, manipulation, untapped talent','专注、技能、资源整合、意志','分散、操控、才能未用','One hand to the sky, one to the earth; all four suit tools lie on the table.','一手指天一手指地，四元素工具摆在桌上。','Say clearly what you want.','清楚表达所求。','You have the tools; begin.','工具俱全，开始行动。','Turn intention into action.','将意图化为行动。','Honest, skilful communication.','坦诚而有技巧的沟通。'],
+['The High Priestess','女祭司','moon','intuition, inner knowing, mystery, stillness','ignoring intuition, secrets, disconnection','直觉、内在智慧、神秘、静默','忽视直觉、隐秘、与内心断联','She sits between two pillars before a veil of pomegranates, a crescent moon at her feet.','坐于黑白双柱之间，身后石榴帷幕，脚下新月。','Let feelings unfold quietly.','让感情静静展开。','Gather information before acting.','行动前先收集信息。','Listen beneath the noise.','倾听喧嚣之下的声音。','Respect what is unspoken.','尊重未说出口的部分。'],
+['The Empress','皇后','flower','nurture, abundance, creativity, nature','smothering, creative block, self-neglect','滋养、丰盛、创造、自然','过度付出、创作停滞、忽视自己','A garden of ripening wheat, a flowing stream, a crown of twelve stars.','成熟的麦田、溪流与十二星冠。','Warmth and sensual care.','温暖与悉心照顾。','Projects grow when tended.','用心照料，项目自然生长。','Rest is part of creation.','休息也是创造的一部分。','Generosity that includes yourself.','也照顾好自己的慷慨。'],
+['The Emperor','皇帝','crown','structure, stability, leadership, boundaries','rigidity, control, lack of discipline','结构、稳定、领导、界限','僵化、控制欲、缺乏纪律','A stone throne carved with rams, bare mountains behind.','刻有公羊的石座，身后是荒山。','Steady commitment and clear terms.','稳定的承诺与清楚的约定。','Build systems and take responsibility.','建立制度、承担责任。','Boundaries are a form of care.','界限也是一种关怀。','Be dependable without dominating.','可靠而不专断。'],
+['The Hierophant','教皇','key','tradition, teaching, shared values, mentorship','dogma, rebellion, finding your own path','传统、教导、共同价值、师承','教条、叛逆、寻找自己的路','Two followers kneel before a teacher; crossed keys lie at his feet.','两位信徒跪于导师前，脚下交叉的钥匙。','Shared values and commitment rituals.','共同的价值与承诺仪式。','Learn from an established path or mentor.','向成熟体系或导师学习。','Study the lineage, then question it.','先学传承，再加思辨。','Belonging to a community.','归属于一个社群。'],
+['The Lovers','恋人','heart','union, choice, alignment, values','imbalance, misaligned values, avoiding a choice','结合、选择、契合、价值观','失衡、价值观不合、逃避选择','Two figures beneath an angel; a tree of knowledge and a tree of flame.','天使之下的两人，身后知识之树与火焰之树。','Deep connection, a meaningful choice.','深刻的连结与重要的选择。','Choose work that fits your values.','选择与价值观相符的工作。','Let choices reflect who you are.','让选择体现真实的自己。','Honesty creates harmony.','真诚带来和谐。'],
+['The Chariot','战车','mountain','determination, direction, willpower, progress','lack of direction, scattered drive, forcing','决心、方向、意志、前进','迷失方向、力量分散、强求','A rider without reins guides a black and a white sphinx.','无缰的驾者驾驭黑白两只斯芬克斯。','Move forward together with intent.','带着意图一起前进。','Momentum through focus.','专注带来动力。','Hold opposites in one direction.','让对立的力量朝同一方向。',"Agree on where you're heading.",'对方向达成共识。'],
+['Strength','力量','flame','courage, gentleness, patience, compassion','self-doubt, frustration, inner harshness','勇气、温柔、耐心、慈悲','自我怀疑、急躁、对自己苛刻',"A woman calmly closes a lion's jaws; an infinity sign above her.",'女子轻抚狮口，头顶无限符号。','Tenderness is strong.','温柔即力量。','Quiet persistence wins.','安静的坚持终会成功。','Befriend your wilder feelings.','与内心的野性和解。',"Patience with others' moods.",'对他人情绪的包容。'],
+['The Hermit','隐士','lantern','solitude, reflection, inner guidance, study','isolation, withdrawal, avoiding counsel','独处、内省、内在指引、钻研','孤立、退缩、拒绝建议','An old figure on a snowy peak holds a lantern with a six-pointed star.','雪山上的老者，手提六芒星灯。','Time alone clarifies the heart.','独处让心更清楚。','Deep study, expertise, mentorship.','深入研究、专精与引导。','Your own lantern is enough for the next step.','自己的灯足以照亮下一步。','Solitude without shutting out.','独处但不封闭。'],
+['Wheel of Fortune','命运之轮','wheel','cycles, change, turning points, chance','resisting change, setbacks, stuck cycles','循环、变化、转折、机缘','抗拒变化、挫折、困在循环','A great wheel in the clouds, four winged creatures reading at the corners.','云中巨轮，四角有翼兽在读书。','A new chapter turns.','新的篇章展开。','Adapt to shifting conditions.','适应变化的环境。','Notice which patterns repeat.','觉察反复出现的模式。','People come and go in seasons.','人与人的缘分有季节。'],
+['Justice','正义','scales','fairness, truth, cause and effect, clarity','unfairness, avoiding accountability, bias','公正、真相、因果、清晰','不公、逃避责任、偏见','Scales in one hand, an upright sword in the other.','一手天平，一手直剑。','Balance of give and take.','付出与收获的平衡。','Contracts, decisions, honest review.','合约、决策与诚实的评估。','Own your part.','承担属于自己的部分。','Fair conversation repairs trust.','公平的对话修复信任。'],
+['The Hanged Man','倒吊人','eye','pause, surrender, new perspective','stalling, resistance, needless sacrifice','暂停、臣服、新视角','拖延、抗拒、无谓的牺牲','Hanging calmly from a living tree, a halo around the head.','平静地倒挂在活树上，头有光环。','See the relationship from their side.','从对方角度看这段关系。','Wait; the view will change.','等待，视角会改变。','Let go of forcing.','放下强求。','Pause before reacting.','回应前先停一停。'],
+['Death','死神','leaf','endings, transformation, release, transition','clinging, fear of change, slow transition','结束、蜕变、释放、过渡','执着、害怕改变、迟迟不变','A skeleton rider carries a banner with a white rose; the sun rises between two towers.','骷髅骑士举白玫瑰旗，远方双塔间旭日升起。','Let an old pattern end.','让旧模式结束。','Close one chapter to open another.','结束一章，开启另一章。','Fallen leaves become soil.','落叶化为沃土。','Outgrowing is natural.','成长中的告别是自然的。'],
+['Temperance','节制','drop','balance, moderation, blending, patience','excess, imbalance, haste','平衡、节制、调和、耐心','过度、失衡、急躁','An angel pours water between two cups, one foot on land and one in water.','天使在两杯间倒水，一脚在地一脚在水。','Gentle compromise.','温和的相互调适。','Steady integration of skills.','稳步整合各种技能。','The middle way.','中道。','Blend differences with care.','用心调和彼此差异。'],
+['The Devil','恶魔','eye','attachment, habits, shadow, temptation','release, reclaiming power, awareness','束缚、习惯、阴影、诱惑','解脱、重拾力量、觉察','Two figures loosely chained; the chains could slip off.','两人被松松地锁着，锁链其实可以取下。','Notice where attachment replaces choice.','觉察执着是否取代了选择。','Examine what keeps you stuck.','检视让你停滞的原因。','Name the shadow to loosen it.','说出阴影，它就松动。','Unhealthy patterns can change.','不健康的模式可以改变。'],
+['The Tower','高塔','bolt','sudden change, revelation, falling illusions','averted crisis, fear of upheaval, slow collapse','突变、启示、幻象崩塌','避开危机、害怕动荡、缓慢瓦解','Lightning strikes a tower; a crown falls and figures leap.','闪电击中高塔，王冠坠落，人影跃下。','Truth clears the air.','真相让空气清新。','Rebuild on honest foundations.','在真实的基础上重建。','What falls was not holding you up.','倒下的并非你的支柱。','Honest disruption over pretense.','宁可真实的震荡，不要假装。'],
+['The Star','星星','star','hope, healing, renewal, inspiration','discouragement, disconnection, lost faith','希望、疗愈、更新、灵感','沮丧、断联、失去信心','Beneath eight stars a figure pours water onto land and pool; a bird rests in a tree.','八星之下，人物将水倒入池与地，树上栖鸟。','Gentle renewal and openness.','温柔的复苏与敞开。','Long-term vision, quiet optimism.','长远愿景与安静的乐观。','Healing after the storm.','风暴后的疗愈。','Kindness restores trust.','善意修复信任。'],
+['The Moon','月亮','moon','intuition, dreams, uncertainty, the unconscious','confusion lifting, fear, misreading','直觉、梦境、不确定、潜意识','迷雾渐散、恐惧、误读','A dog and a wolf howl at the moon; a crayfish crawls from the water.','狗与狼对月嚎叫，龙虾自水中爬出。','Not all is clear yet; go slowly.','一切尚未明朗，慢慢来。','Check facts before deciding.','决定前核实事实。','Walk with your fears, not away from them.','与恐惧同行，而非逃避。','Ask instead of assuming.','多问，少揣测。'],
+['The Sun','太阳','sun','joy, vitality, clarity, success','dimmed joy, overconfidence, delay','喜悦、活力、清晰、成功','喜悦受阻、过度自信、延迟','A child on a white horse beneath a radiant sun; sunflowers over a wall.','灿烂阳光下骑白马的孩子，墙头向日葵。','Warmth and openness.','温暖而坦率。','Recognition, clear success.','获得认可与明确的成功。','Let yourself be seen.','允许自己被看见。','Shared celebration.','一起庆祝。'],
+['Judgement','审判','star',"awakening, calling, reckoning, renewal","self-doubt, ignoring the call, harsh judgement",'觉醒、召唤、反思、重生','自我怀疑、忽视召唤、自我苛责',"An angel's trumpet sounds; figures rise with open arms.",'天使吹响号角，人们张开双臂起身。','Forgiveness and fresh honesty.','宽恕与重新坦诚。','Answer a deeper calling.','回应更深的召唤。','Review your path with compassion.','以慈悲回顾自己的路。','Reconciliation.','和解。'],
+['The World','世界','wreath','completion, integration, wholeness, travel','unfinished business, lack of closure','完成、整合、圆满、远行','未竟之事、缺少收尾','A dancer inside a laurel wreath, the four creatures at the corners.','月桂花环中的舞者，四角四兽。','A relationship comes full circle.','关系走向圆满。','Completion and well-earned recognition.','完成与应得的认可。','Celebrate the cycle, then begin anew.','庆祝一个循环，再重新出发。','Belonging in the wider world.','在更大的世界中找到归属。']];
+const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+const SUITS={
+wands:{en:'Wands',zh:'权杖',el:['Fire','火'],col:'#C5A46D',domain:['drive, passion and creative fire','行动、热情与创造之火'],love:['Attraction and shared adventure','吸引与共同冒险'],career:['Initiative, creative projects, ambition','主动、创意项目、抱负'],growth:['Courage to follow what excites you','勇于追随热情'],rel:['Encouragement and energy between people','人与人之间的鼓舞'],look:['Living branches sprouting leaves: growth that cannot sit still.','发芽的木杖：无法静止的生长。']},
+cups:{en:'Cups',zh:'圣杯',el:['Water','水'],col:'#B7A6C9',domain:['feelings, relationships and intuition','情感、关系与直觉'],love:['Feelings and emotional closeness','感受与情感亲密'],career:['Meaningful work and team mood','有意义的工作与团队氛围'],growth:['Honest feeling, gently held','温柔接住真实的感受'],rel:['Care, empathy and belonging','关怀、共情与归属'],look:['Vessels of water: what we receive, hold and pour out.','盛水之杯：我们接受、承载与倾倒的。']},
+swords:{en:'Swords',zh:'宝剑',el:['Air','风'],col:'#A3B18A',domain:['thought, truth and communication','思想、真相与沟通'],love:['Honest words, clear agreements','坦诚言语与清楚约定'],career:['Decisions, analysis, conversations','决策、分析与沟通'],growth:['Clear thinking, kind to yourself','清晰思考，也善待自己'],rel:['Truth told with care','带着关怀说真话'],look:['Blades of air: clarity that can cut both ways.','空气之剑：清晰可以双向伤人。']},
+pentacles:{en:'Pentacles',zh:'星币',el:['Earth','土'],col:'#8B7355',domain:['body, work and material resources','身体、工作与物质资源'],love:['Steady care and shared routines','稳定的照顾与共同的日常'],career:['Craft, money and long-term work','技艺、金钱与长期经营'],growth:['Grounding habits and patience','踏实的习惯与耐心'],rel:['Reliability shown through action','以行动体现可靠'],look:['Coins marked with stars: the sacred in ordinary, tangible things.','刻有星的钱币：平凡有形之物中的神圣。']}};
+const RANKS=[['Ace','王牌'],['Two','二'],['Three','三'],['Four','四'],['Five','五'],['Six','六'],['Seven','七'],['Eight','八'],['Nine','九'],['Ten','十'],['Page','侍从'],['Knight','骑士'],['Queen','王后'],['King','国王']];
+const RTHEME=[['seed and potential','种子与潜能'],['choice and pairing','选择与对偶'],['growth and collaboration','成长与合作'],['stability and pause','稳定与停顿'],['challenge and friction','挑战与摩擦'],['recovery and exchange','恢复与交流'],['reflection and assessment','反思与评估'],['movement and effort','行动与努力'],['near completion','接近完成'],['completion and its weight','圆满与其重量'],['the student','学习者'],['the seeker in motion','行动的追寻者'],['inner mastery','内在的成熟'],['outer mastery','外在的掌控']];
+const MIN={wands:`inspiration, spark, new venture|delays, lack of direction|灵感、火花、新计划|延迟、缺乏方向
+planning, future vision, decisions|fear of the unknown, poor planning|规划、远见、抉择|害怕未知、计划不足
+expansion, foresight, momentum|obstacles, delays, short sight|拓展、远见、进展|阻碍、延迟、目光短浅
+celebration, home, harmony|instability at home, transition|庆祝、家园、和谐|家中不稳、过渡期
+competition, friction, sparring|avoiding conflict, tension easing|竞争、摩擦、切磋|逃避冲突、紧张缓解
+victory, recognition, confidence|self-doubt, fall from favour|胜利、认可、自信|自我怀疑、失去关注
+standing your ground, perseverance|overwhelm, giving up|坚守立场、坚持|不堪重负、放弃
+swift movement, news, momentum|delays, frustration, haste|迅速、消息、势头|延误、受挫、仓促
+resilience, persistence, the last stretch|exhaustion, defensiveness|韧性、坚持、最后一程|疲惫、防卫过度
+burden, responsibility, hard work|releasing burdens, delegating|重担、责任、辛劳|卸下重担、学会分担
+curiosity, exploration, enthusiasm|scattered ideas, impatience|好奇、探索、热情|想法分散、急躁
+adventure, action, passion|impulsiveness, haste|冒险、行动、热情|冲动、草率
+confidence, warmth, determination|jealousy, insecurity|自信、温暖、果敢|嫉妒、不安
+vision, leadership, boldness|impulsiveness, overbearing|远见、领导、胆识|冲动、专横`,
+cups:`new feelings, love, compassion|blocked emotion, emptiness|新的情感、爱、慈悲|情感受阻、空虚
+partnership, mutual attraction, unity|imbalance, broken connection|伙伴关系、相互吸引、合一|失衡、关系破裂
+friendship, celebration, community|overindulgence, gossip|友谊、庆祝、社群|放纵、流言
+contemplation, apathy, reevaluation|renewed interest, acceptance|沉思、冷淡、重新评估|重燃兴趣、接纳
+loss, grief, regret|acceptance, moving on|失去、悲伤、遗憾|接受、向前走
+nostalgia, memories, innocence|stuck in the past, moving forward|怀旧、回忆、纯真|困于过去、向前看
+choices, fantasy, illusion|clarity, a focused choice|选择、幻想、迷惑|清晰、聚焦的选择
+walking away, seeking meaning|fear of leaving, aimless drifting|离开、寻找意义|害怕离开、漫无目的
+contentment, wishes fulfilled|dissatisfaction, smugness|满足、心愿达成|不满、自满
+harmony, family, emotional fulfilment|broken harmony, misalignment|和谐、家庭、情感圆满|和谐受损、价值不合
+creative spark, sensitivity, messages|emotional immaturity, blocked creativity|创意、敏感、讯息|情绪不成熟、创作受阻
+romance, charm, following the heart|moodiness, unrealistic ideals|浪漫、魅力、追随内心|情绪化、不切实际
+compassion, emotional security, intuition|self-neglect, codependency|慈悲、情绪安稳、直觉|忽视自己、过度依附
+emotional balance, diplomacy, calm|manipulation, moodiness|情绪平衡、圆融、沉稳|操控、情绪起伏`,
+swords:`clarity, breakthrough, truth|confusion, miscommunication|清晰、突破、真相|混乱、误解
+difficult choice, stalemate|indecision, information overload|艰难抉择、僵局|犹豫不决、信息过载
+heartbreak, sorrow, painful truth|recovery, forgiveness|心碎、悲伤、痛苦的真相|复原、原谅
+rest, recovery, contemplation|restlessness, burnout|休息、复原、沉思|坐立不安、倦怠
+conflict, winning at a cost|reconciliation, making amends|冲突、代价惨重的胜利|和解、弥补
+transition, moving on, calmer waters|unfinished business, resistance|过渡、离开、驶向平静|未了之事、抗拒
+strategy, secrecy, going alone|coming clean, rethinking|策略、隐秘、独自行动|坦白、重新思考
+feeling trapped, self-limiting beliefs|release, new perspective|受困、自我设限|解脱、新视角
+anxiety, worry, sleepless thoughts|hope, reaching out|焦虑、担忧、辗转难眠|希望、求助
+painful ending, rock bottom|recovery, regeneration|痛苦的结束、谷底|复原、重生
+curiosity, new ideas, vigilance|scattered thoughts, gossip|好奇、新想法、警觉|思绪散乱、流言
+ambition, fast thinking, drive|rashness, harsh words|野心、思维敏捷、冲劲|鲁莽、言语伤人
+clear boundaries, honesty, perception|coldness, bitterness|清晰界限、坦诚、洞察|冷漠、尖刻
+intellectual authority, truth, ethics|misuse of power, rigidity|理性权威、真理、原则|滥用权力、僵化`,
+pentacles:`opportunity, prosperity, new ground|missed chance, poor planning|机会、丰盛、新根基|错失机会、规划不足
+balance, adaptability, juggling|overcommitment, disorganisation|平衡、灵活、兼顾|分身乏术、混乱
+teamwork, craft, learning|lack of teamwork, sloppy work|团队合作、手艺、学习|缺乏合作、敷衍
+security, saving, control|greed, letting go of control|安全感、储蓄、掌控|吝啬、放下控制
+hardship, isolation, worry|recovery, help arriving|困境、孤立、忧虑|复原、援助到来
+generosity, sharing, giving and receiving|strings attached, imbalance|慷慨、分享、施与受|附带条件、失衡
+patience, long-term view, assessment|impatience, poor return|耐心、长远眼光、评估|急躁、收获不佳
+diligence, skill-building, mastery|perfectionism, lack of focus|勤勉、精进、专精|完美主义、不专注
+self-sufficiency, comfort, refinement|over-reliance on work, insecurity|自足、安逸、优雅|过度工作、不安全感
+legacy, family, lasting wealth|instability, family disputes|传承、家族、长久富足|不稳定、家庭纷争
+study, ambition, a new skill|procrastination, lack of progress|学习、抱负、新技能|拖延、缺乏进展
+routine, reliability, hard work|stagnation, boredom|规律、可靠、勤奋|停滞、乏味
+nurturing, practicality, groundedness|work-home imbalance|滋养、务实、踏实|工作家庭失衡
+abundance, stewardship, security|stubbornness, materialism|丰盛、善于经营、稳定|固执、物质至上`};
+const CARDS=[];
+MAJ.forEach((m,i)=>CARDS.push({id:'m'+i,major:true,num:i,en:m[0],zh:m[1],motif:m[2],up:[m[3],m[5]],rev:[m[4],m[6]],sym:[m[7],m[8]],love:[m[9],m[10]],career:[m[11],m[12]],growth:[m[13],m[14]],rel:[m[15],m[16]]}));
+for(const s in SUITS){const S=SUITS[s];MIN[s].split('\n').forEach((line,r)=>{const p=line.split('|');const th=RTHEME[r];
+CARDS.push({id:s+'-'+(r+1),suit:s,rank:r,en:RANKS[r][0]+' of '+S.en,zh:S.zh+RANKS[r][1],up:[p[0],p[2]],rev:[p[1],p[3]],
+sym:[`${S.look[0]} Element: ${S.el[0]}. As ${r<10?'number '+(r+1):'a court card'}, it speaks of ${th[0]} in the realm of ${S.domain[0]}.`,`${S.look[1]}元素：${S.el[1]}。${r<10?'数字'+(r+1):'宫廷牌'}，代表${S.domain[1]}领域中的「${th[1]}」。`],
+love:[`${S.love[0]}; ${p[0]}.`,`${S.love[1]}：${p[2]}。`],career:[`${S.career[0]}; ${p[0]}.`,`${S.career[1]}：${p[2]}。`],growth:[`${S.growth[0]}, at the stage of ${th[0]}.`,`${S.growth[1]}，处于「${th[1]}」阶段。`],rel:[`${S.rel[0]}; watch for ${p[1]}.`,`${S.rel[1]}；留意${p[3]}。`]})})}
+const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+
+/* ---------- card images: 1909 Rider-Waite-Smith (Pamela Colman Smith), public domain ---------- */
+const art=(c,back)=>back?`<img class="art" src="cards/back.jpg" alt="">`:`<img class="art" src="cards/${c.id}.jpg" alt="${esc(c.en)}" loading="lazy" decoding="async">`;
+
+
+/* ---------- study tracker ---------- */
+const SAMPLE_PROG={m0:'studied',m1:'studied',m2:'studied',m3:'studied',m4:'review',m6:'studied',m9:'studied',m12:'review',m17:'studied',m18:'review','cups-1':'studied','cups-2':'studied','cups-3':'review','pentacles-4':'studied','swords-1':'review'};
+let prog=store.get('prog',null);const usingSample=!prog;if(!prog)prog={...SAMPLE_PROG};
+let notes=store.get('cnotes',{m0:"Sample note: I used to read this as 'naive'. Now I read it as willingness to begin before I feel ready.",m18:'Sample note: in my last practice reading the Moon showed up when I was assuming, not asking.'});
+function renderProgress(){const groups=[['Major Arcana','大阿卡纳',c=>c.major],...Object.keys(SUITS).map(s=>[SUITS[s].en,SUITS[s].zh,c=>c.suit===s])];
+const tot=CARDS.filter(c=>prog[c.id]==='studied').length;
+$('#progress').innerHTML=`<p style="margin:0 0 8px"><b style="font-size:28px;font-family:'Cormorant Garamond',serif">${tot}/78</b> ${T('cards studied','张已学习')}</p>`+groups.map(g=>{const cs=CARDS.filter(g[2]);const a=cs.filter(c=>prog[c.id]==='studied').length,b=cs.filter(c=>prog[c.id]==='review').length;return `<div class="prow"><span>${T(g[0],g[1])}</span><span class="track" title="${a} studied, ${b} to review"><i class="a" style="width:${a/cs.length*100}%"></i><i class="b" style="width:${b/cs.length*100}%"></i></span><b>${a}/${cs.length}</b></div>`}).join('')+`<p class="small" style="margin:6px 0 0"><span style="color:#5f8a5a">●</span> ${T('studied','已学习')} &nbsp; <span style="color:var(--gold)">●</span> ${T('needs review','待复习')}</p>`;
+$('#progNote').innerHTML=store.get('prog',null)?'':T('Showing sample progress','当前为示例进度')}
+$('#resetProg').addEventListener('click',()=>{prog={};store.set('prog',prog);renderProgress();renderGrid()});
+
+/* ---------- grid & filters ---------- */
+const FILT=[['all','All','全部'],['major','Major Arcana','大阿卡纳'],['wands','Wands','权杖'],['cups','Cups','圣杯'],['swords','Swords','宝剑'],['pentacles','Pentacles','星币'],['review','Needs review','待复习'],['new','Not yet studied','未学习']];
+let filt='all';
+$('#cardFilters').innerHTML=FILT.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${f[0]==='all'}">${T(f[1],f[2])}</button>`).join('');
+$('#cardFilters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;$$('#cardFilters .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()});
+$('#cardSearch').addEventListener('input',renderGrid);
+function visibleCards(){const q=$('#cardSearch').value.trim().toLowerCase();return CARDS.filter(c=>{if(filt==='major'&&!c.major)return false;if(SUITS[filt]&&c.suit!==filt)return false;if(filt==='review'&&prog[c.id]!=='review')return false;if(filt==='new'&&prog[c.id])return false;if(!q)return true;return (c.en+' '+c.zh+' '+c.up.join(' ')+' '+c.rev.join(' ')).toLowerCase().includes(q)})}
+const STL={studied:['✓','✓'],review:['↻','↻'],'':['○','○']},STN={studied:'Studied: tap for needs review',review:'Needs review: tap to clear',' ':'Not studied: tap to mark studied'};
+const backHtml=c=>`<b class="bn">${T(c.en,c.zh)}</b><span class="bm">${c.major?T('Major Arcana · '+ROMAN[c.num],'大阿卡纳 · '+ROMAN[c.num]):T(SUITS[c.suit].en+' · '+SUITS[c.suit].el[0],SUITS[c.suit].zh+' · '+SUITS[c.suit].el[1])}</span><span class="bl">${T('Upright','正位')}</span><span>${T(c.up[0],c.up[1])}</span><span class="bl rv">${T('Reversed','逆位')}</span><span>${T(c.rev[0],c.rev[1])}</span><div class="ba"><button class="mini" data-study tabindex="-1">${T('Study','学习')} →</button><button class="mini alt" data-cyc tabindex="-1" title="${STN[prog[c.id]||' ']}" aria-label="${STN[prog[c.id]||' ']}" style="flex:0 0 40px;font-size:16px">${T(...STL[prog[c.id]||''])}</button></div>`;
+let flipAll=false;
+function renderGrid(){const vs=visibleCards();$('#cardGrid').innerHTML=vs.map(c=>`<div class="tc${flipAll?' on':''}" data-id="${c.id}" role="button" tabindex="0" aria-pressed="${flipAll}" aria-label="${esc(c.en)}: flip card"><div class="fl"><div class="fa">${art(c)}${prog[c.id]?`<span class="st ${prog[c.id]}"></span>`:''}</div><div class="bk">${backHtml(c)}</div></div></div>`).join('');$('#cardEmpty').hidden=vs.length>0}
+function flipCard(t,on){on=on===undefined?!t.classList.contains('on'):on;t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);t.querySelectorAll('.bk button').forEach(b=>b.tabIndex=on?0:-1)}
+$('#cardGrid').addEventListener('click',e=>{const t=e.target.closest('.tc');if(!t)return;const id=t.dataset.id;
+if(e.target.closest('[data-study]'))return openCard(id,visibleCards().map(c=>c.id));
+if(e.target.closest('[data-cyc]')){const nx={'':'studied',studied:'review',review:''}[prog[id]||''];if(nx)prog[id]=nx;else delete prog[id];store.set('prog',prog);const cb=e.target.closest('[data-cyc]');cb.innerHTML=T(...STL[nx]);cb.title=cb.ariaLabel=STN[nx||' '];const fa=t.querySelector('.fa');fa.querySelector('.st')?.remove();if(nx)fa.insertAdjacentHTML('beforeend',`<span class="st ${nx}"></span>`);renderProgress();return}
+flipCard(t)});
+$('#cardGrid').addEventListener('keydown',e=>{const t=e.target.classList&&e.target.classList.contains('tc')?e.target:null;if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flipCard(t)}});
+$('#flipAll').addEventListener('click',()=>{flipAll=!flipAll;$('#flipAll').setAttribute('aria-pressed',flipAll);$$('#cardGrid .tc').forEach(t=>flipCard(t,flipAll))});
+
+/* ---------- overlay ---------- */
+let lastFocus=null;
+function openSheet(html){lastFocus=document.activeElement;$('#ovBody').innerHTML=html;$('#ov').hidden=false;document.body.style.overflow='hidden';$('#ovX').focus()}
+function closeSheet(){$('#ov').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+$('#ovX').addEventListener('click',closeSheet);
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeSheet()});
+
+const SPREADS={
+three:{en:'Three-card',zh:'三张牌',pos:[[22,50,'Past','过去','What has shaped this?','什么塑造了现在？'],[50,50,'Present','现在','What is here now?','此刻有什么？'],[78,50,'Future','未来','Where is it heading?','它会走向哪里？']]},
+celtic:{en:'Celtic Cross',zh:'凯尔特十字',pos:[[30,50,'Present','现状','The heart of the matter','问题核心'],[30,50,'Challenge','挑战','What crosses you','阻碍你的','rot'],[30,83,'Foundation','根基','Roots beneath the question','问题之下的根'],[12,50,'Recent past','近期过去','What is passing','正在离开的'],[30,17,'Possibility','可能','Best that can come','可能达到的最好'],[48,50,'Near future','近期未来','What approaches','即将到来的'],[76,87,'Self','自我','How you meet it','你如何面对'],[76,62,'Environment','环境','People and setting','他人与环境'],[76,37,'Hopes & fears','希望与恐惧','What you hope or dread','期待或害怕的'],[76,12,'Outcome','结果','Where this tends','趋向']]},
+relationship:{en:'Relationship',zh:'关系牌阵',pos:[[20,30,'You','你','Your side','你的状态'],[80,30,'Them','对方','Their side, as you see it','你所见的对方'],[50,30,'Connection','连结','What links you','你们之间的连结'],[35,74,'Challenge','挑战','What strains it','压力所在'],[65,74,'Potential','潜能','What could grow','可以生长的']]},
+moon:{en:'Moon cycle',zh:'月相牌阵',pos:[[17,50,'New moon','新月','What to plant','播下什么'],[39,50,'Waxing','上弦','What to nurture','培育什么'],[61,50,'Full moon','满月','What is revealed','显现什么'],[83,50,'Waning','下弦','What to release','释放什么']]}};
+const relSpreads=c=>c.major?['celtic','three']:c.suit==='cups'?['relationship','three']:c.suit==='pentacles'?['moon','three']:['three','celtic'];
+
+function openCard(id,list){const c=byId[id];list=list||CARDS.map(x=>x.id);const i=list.indexOf(id);
+const meta=c.major?T('Major Arcana · '+ROMAN[c.num],'大阿卡纳 · '+ROMAN[c.num]):T(SUITS[c.suit].en+' · Element: '+SUITS[c.suit].el[0],SUITS[c.suit].zh+' · 元素：'+SUITS[c.suit].el[1]);
+const st=prog[id]||'';
+openSheet(`<div class="detail"><div class="big">${art(c)}</div><div>
+<p class="small" style="margin:0">${meta}</p><h2 style="margin:.1em 0 .2em">${T(c.en,c.zh)}</h2><p class="small" style="margin:0">${lang==='zh'?esc(c.en):esc(c.zh)}</p>
+<div class="kw"><div><b>${T('Upright','正位')}</b><br>${T(c.up[0],c.up[1])}</div><div class="rev"><b>${T('Reversed','逆位')}</b><br>${T(c.rev[0],c.rev[1])}</div></div>
+<h4>${T('Symbolism & visual reading','象征与画面解读')}</h4><p>${T(c.sym[0],c.sym[1])}</p>
+<div class="areas"><div><b>${T('Love','爱情')}</b><br>${T(c.love[0],c.love[1])}</div><div><b>${T('Career','事业')}</b><br>${T(c.career[0],c.career[1])}</div><div><b>${T('Personal growth','个人成长')}</b><br>${T(c.growth[0],c.growth[1])}</div><div><b>${T('Relationships','人际关系')}</b><br>${T(c.rel[0],c.rel[1])}</div></div>
+<p class="small" style="margin-top:10px">${T('Reversed in any area: look for '+c.rev[0]+'.','任何领域逆位时，留意：'+c.rev[1]+'。')}</p>
+<h4 style="margin-top:18px">${T('My study status','学习状态')}</h4>
+<div class="row" id="stBtns">${[['studied','Studied','已学习'],['review','Needs review','待复习'],['','Not yet','未学习']].map(s=>`<button class="chip" data-s="${s[0]}" aria-pressed="${st===s[0]}">${T(s[1],s[2])}</button>`).join('')}</div>
+<h4 style="margin-top:18px"><label for="cnote" style="font-size:inherit;font-weight:inherit;margin:0">${T('Personal notes & reflections','个人笔记与反思')}</label></h4>
+<textarea id="cnote" placeholder="${lang==='zh'?'写下这张牌对你的意义…':'What does this card mean to you?'}">${esc(notes[id]||'')}</textarea><p class="small" id="cnSaved">${T('Notes save in this browser as you type.','笔记会在输入时保存在本浏览器。')}</p>
+<h4>${T('Related spreads','相关牌阵')}</h4><div class="row">${relSpreads(c).map(s=>`<button class="chip" data-sp="${s}">${T(SPREADS[s].en,SPREADS[s].zh)}</button>`).join('')}</div>
+<div class="row" style="justify-content:space-between;margin-top:22px"><button class="btn ghost" id="cPrev" ${i<=0?'disabled':''}>← ${T('Previous','上一张')}</button><button class="btn ghost" id="cNext" ${i<0||i>=list.length-1?'disabled':''}>${T('Next','下一张')} →</button></div>
+</div></div>`);
+$('#stBtns').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s)prog[id]=b.dataset.s;else delete prog[id];store.set('prog',prog);$$('#stBtns .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderProgress();renderGrid()});
+$('#cnote').addEventListener('input',e=>{notes[id]=e.target.value;store.set('cnotes',notes)});
+$$('#ovBody [data-sp]').forEach(b=>b.addEventListener('click',()=>{closeSheet();location.hash='#tarot';pickSpread(b.dataset.sp);setTimeout(()=>$('#spreads').scrollIntoView({behavior:'smooth'}),60)}));
+const pv=$('#cPrev'),nx=$('#cNext');pv.addEventListener('click',()=>openCard(list[i-1],list));nx.addEventListener('click',()=>openCard(list[i+1],list))}
+
+/* ---------- spreads ---------- */
+let spread='three',drawn=[];
+$('#spreadPick').innerHTML=Object.keys(SPREADS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k==='three'}">${T(SPREADS[k].en,SPREADS[k].zh)}</button>`).join('');
+$('#spreadPick').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pickSpread(b.dataset.k)});
+function pickSpread(k){spread=k;drawn=[];$$('#spreadPick .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));renderSpread()}
+function renderSpread(){const S=SPREADS[spread];
+$('#spreadBox').innerHTML=S.pos.map((p,i)=>{const d=drawn[i];return `<button class="slot ${p[6]==='rot'?'rot':''}" style="left:${p[0]}%;top:${p[1]}%;${p[6]==='rot'?'z-index:2;':''}" data-i="${i}" aria-label="${esc(p[2])}">${d?art(byId[d.id]).replace('class="art"',`class="art ${d.r?'rv':''}"`):`<span>${i+1}</span>`}${d?`<span class="n">${i+1}</span>`:''}</button>`}).join('');
+$('#posList').innerHTML=S.pos.map((p,i)=>{const d=drawn[i];return `<li><b>${i+1}. ${T(p[2],p[3])}</b> · <span class="small">${T(p[4],p[5])}</span>${d?`<br>${T(byId[d.id].en,byId[d.id].zh)}${d.r?' '+T('(reversed)','（逆位）'):''}: <span class="small">${T(d.r?byId[d.id].rev[0]:byId[d.id].up[0],d.r?byId[d.id].rev[1]:byId[d.id].up[1])}</span>`:''}</li>`}).join('')}
+$('#spreadBox').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const d=drawn[b.dataset.i];if(d)openCard(d.id,drawn.map(x=>x.id))});
+$('#drawBtn').addEventListener('click',()=>{const pool=CARDS.map(c=>c.id);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const rv=$('#allowRev').checked;drawn=SPREADS[spread].pos.map((p,i)=>({id:pool[i],r:rv&&Math.random()<.35}));renderSpread()});
+$('#clearBtn').addEventListener('click',()=>{drawn=[];renderSpread()});
+
+/* ---------- daily card ---------- */
+const PROMPTS=[['Where in your day could this card already be quietly present?','这张牌可能已经悄悄出现在今天的哪里？'],['What would change if you trusted this message for one afternoon?','如果你相信这个讯息一个下午，会有什么不同？'],['Which word in the keywords catches you, and why that one?','关键词里哪一个打动了你？为什么是它？'],['What small, kind action does this card suggest?','这张牌提示了什么小小的、温柔的行动？'],['If an animal from the forest carried this card to you, which one, and what would it say?','若森林里的一只动物把这张牌带给你，会是谁？它会说什么？'],['What are you holding that this card invites you to set down?','这张牌邀请你放下手中的什么？']];
+$('#dailyBack').innerHTML=art(null,true);
+function daily(){const c=CARDS[Math.floor(Math.random()*78)],r=Math.random()<.3,p=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];
+$('#dailyFront').innerHTML=art(c).replace('class="art"',`class="art" style="${r?'transform:rotate(180deg)':''}"`);$('#dailyFlip').classList.add('on');
+$('#dailyText').innerHTML=`<h3>${T(c.en,c.zh)} ${r?T('· reversed','· 逆位'):''}</h3><p><b>${T(r?c.rev[0]:c.up[0],r?c.rev[1]:c.up[1])}</b></p><p class="hand">${T(p[0],p[1])}</p><p><button class="btn ghost" data-open="${c.id}" style="min-height:40px;padding:6px 16px">${T('Open study page','打开学习页')}</button></p>`;
+$('#dailyText [data-open]').addEventListener('click',()=>openCard(c.id));$('#dailyBtn').hidden=true;$('#dailyAgain').hidden=false}
+$('#dailyFlip').addEventListener('click',()=>{if(!$('#dailyFlip').classList.contains('on'))daily()});
+$('#dailyBtn').addEventListener('click',daily);
+$('#dailyAgain').addEventListener('click',()=>{$('#dailyFlip').classList.remove('on');setTimeout(daily,450)});
+
+/* ---------- home: stars, flowers, features ---------- */
+{let s=7,rnd=()=>(s=s*16807%2147483647)/2147483647;$('#stars').innerHTML=Array.from({length:46},(_,i)=>`<circle class="${i%3?'':'tw'}" style="animation-delay:${(rnd()*3).toFixed(2)}s" cx="${(380+rnd()*800).toFixed(0)}" cy="${(rnd()*300).toFixed(0)}" r="${(0.8+rnd()*1.8).toFixed(1)}" fill="var(--gold)" opacity=".8"/>`).join('');
+$('#flowers').innerHTML=Array.from({length:22},()=>{const x=(500+rnd()*680).toFixed(0),y=(560+rnd()*30).toFixed(0),c=['#B7A6C9','#f6f1e7','#C5A46D'][Math.floor(rnd()*3)];return `<path d="M${x} ${y}v-14" stroke="#4a6a46" stroke-width="1.5"/><circle cx="${x}" cy="${y-15}" r="3.2" fill="${c}"/>`}).join('');
+const hero=$('.hero');for(let i=0;i<6;i++){const l=document.createElementNS('http://www.w3.org/2000/svg','svg');l.setAttribute('viewBox','0 0 24 24');l.setAttribute('class','leaf');l.setAttribute('aria-hidden','true');l.innerHTML='<use href="#m-leaf" fill="currentColor" stroke="#6f8a62" stroke-width="1"/>';l.style.left=(40+rnd()*58)+'%';l.style.animationDelay=(-rnd()*14)+'s';l.style.animationDuration=(12+rnd()*8)+'s';hero.appendChild(l)}}
+const FEAT=[['fox','Tarot Exploration','塔罗探索','Seventy-eight cards studied one at a time, with notes, spreads and a progress tracker.','逐张学习七十八张牌，附笔记、牌阵与进度追踪。','#tarot','Visit the library','进入图书馆'],['owl','Mei Hua Yi Shu Study','梅花易数研习','Trigrams, hexagrams and the Five Elements, with an interactive casting calculator.','八卦、六十四卦与五行，附互动起卦工具。','#meihua','Open the study','开始研习'],['rabbit','Personal Readings','个人解读','Gentle, reflective sessions with Tarot, Mei Hua, or both together.','温和、反思式的塔罗、梅花或二者结合的解读。','#booking','See readings','查看服务']];
+const FOX=`<svg viewBox="0 0 80 80" class="ill" aria-hidden="true"><path d="M30 74C22 56 24 36 36 28c8-6 18-2 20 8 3 14 0 28-6 38z" fill="#b8784a"/><path d="M52 72c16 2 26-10 22-26-4 10-12 16-22 16z" fill="#b8784a"/><path d="M74 46c2 8-2 16-10 20 6-6 9-12 10-20z" fill="#F6F1E7"/><path d="M26 30c-4-8 2-16 10-17l3-12 6 12c6 2 9 8 7 15l-3 4c-8 3-16 3-23-2z" fill="#b8784a"/><path d="M26 30l-14 2 14 6c4 1 9 0 11-3z" fill="#F6F1E7"/><circle cx="13" cy="32" r="1.8" fill="#2c2a24"/><path d="M8 76h66" stroke="#8B7355" stroke-width="4" stroke-linecap="round"/></svg>`;
+$('#features').innerHTML=FEAT.map(f=>`<div class="panel feat">${f[0]==='fox'?FOX:`<svg viewBox="0 0 80 80" class="ill" style="color:${f[0]==='owl'?'#8B7355':'#A3B18A'}" aria-hidden="true"><use href="#${f[0]}"/></svg>`}<h3>${T(f[1],f[2])}</h3><p>${T(f[3],f[4])}</p><a class="go" href="${f[5]}">${T(f[6],f[7])} →</a></div>`).join('');
+
+/* ---------- Mei Hua data ---------- */
+const TRI={
+'乾':{b:[1,1,1],n:1,py:'qián',en:'Heaven',ch:'天',el:'metal',fam:['Father','父'],body:['Head','首'],ani:['Horse','马'],q:['Strong, creative','健'],pre:0,post:135},
+'兑':{b:[1,1,0],n:2,py:'duì',en:'Lake',ch:'泽',el:'metal',fam:['Youngest daughter','少女'],body:['Mouth','口'],ani:['Sheep','羊'],q:['Joyful, open','悦'],pre:315,post:90},
+'离':{b:[1,0,1],n:3,py:'lí',en:'Fire',ch:'火',el:'fire',fam:['Middle daughter','中女'],body:['Eyes','目'],ani:['Pheasant','雉'],q:['Bright, clinging','丽'],pre:270,post:0},
+'震':{b:[1,0,0],n:4,py:'zhèn',en:'Thunder',ch:'雷',el:'wood',fam:['Eldest son','长男'],body:['Feet','足'],ani:['Dragon','龙'],q:['Arousing, moving','动'],pre:225,post:270},
+'巽':{b:[0,1,1],n:5,py:'xùn',en:'Wind',ch:'风',el:'wood',fam:['Eldest daughter','长女'],body:['Thighs','股'],ani:['Rooster','鸡'],q:['Gentle, penetrating','入'],pre:45,post:315},
+'坎':{b:[0,1,0],n:6,py:'kǎn',en:'Water',ch:'水',el:'water',fam:['Middle son','中男'],body:['Ears','耳'],ani:['Pig','豕'],q:['Deep, perilous','陷'],pre:90,post:180},
+'艮':{b:[0,0,1],n:7,py:'gèn',en:'Mountain',ch:'山',el:'earth',fam:['Youngest son','少男'],body:['Hands','手'],ani:['Dog','狗'],q:['Still, resting','止'],pre:135,post:225},
+'坤':{b:[0,0,0],n:8,py:'kūn',en:'Earth',ch:'地',el:'earth',fam:['Mother','母'],body:['Belly','腹'],ani:['Ox','牛'],q:['Receptive, yielding','顺'],pre:180,post:45}};
+const DIRS={0:['South','南'],45:['Southwest','西南'],90:['West','西'],135:['Northwest','西北'],180:['North','北'],225:['Northeast','东北'],270:['East','东'],315:['Southeast','东南']};
+const EL={wood:['Wood','木','Spring · East · growth, flexibility, planning','春 · 东 · 生长、柔韧、规划'],fire:['Fire','火','Summer · South · warmth, visibility, expression','夏 · 南 · 温暖、显明、表达'],earth:['Earth','土','Late summer · Centre · stability, nourishment','长夏 · 中 · 稳定、滋养'],metal:['Metal','金','Autumn · West · clarity, structure, letting go','秋 · 西 · 清晰、结构、收敛'],water:['Water','水','Winter · North · depth, rest, wisdom','冬 · 北 · 深沉、休养、智慧']};
+const GEN={wood:'fire',fire:'earth',earth:'metal',metal:'water',water:'wood'},CTRL={wood:'earth',earth:'water',water:'fire',fire:'metal',metal:'wood'};
+const BYNUM=['坤','乾','兑','离','震','巽','坎','艮'];
+const triOf=b=>Object.keys(TRI).find(k=>TRI[k].b.join('')===b.join(''));
+const HEXRAW=`1|乾|qián|The Creative|乾|乾|persistent strength|自强不息
+2|坤|kūn|The Receptive|坤|坤|receptive support|厚德载物
+3|屯|zhūn|Difficulty at the Beginning|坎|震|sprouting through difficulty|万事起头难
+4|蒙|méng|Youthful Folly|艮|坎|learning, beginner's mind|启蒙求教
+5|需|xū|Waiting|坎|乾|patient waiting|守正待时
+6|讼|sòng|Conflict|乾|坎|dispute; seek counsel|争讼宜和
+7|师|shī|The Army|坤|坎|discipline, organised effort|统众有纪
+8|比|bǐ|Holding Together|坎|坤|alliance, closeness|亲附团结
+9|小畜|xiǎo chù|Small Taming|巽|乾|small restraint, gather slowly|蓄养待发
+10|履|lǚ|Treading|乾|兑|careful conduct|谨慎行事
+11|泰|tài|Peace|坤|乾|harmony, flow|天地交泰
+12|否|pǐ|Standstill|乾|坤|blockage, stagnation|闭塞不通
+13|同人|tóng rén|Fellowship|乾|离|fellowship|同心协力
+14|大有|dà yǒu|Great Possession|离|乾|great possession|盛大丰有
+15|谦|qiān|Modesty|坤|艮|modesty|谦虚受益
+16|豫|yù|Enthusiasm|震|坤|enthusiasm, readiness|预备欢乐
+17|随|suí|Following|兑|震|following, adapting|随时应变
+18|蛊|gǔ|Work on the Decayed|艮|巽|repairing what decayed|整治积弊
+19|临|lín|Approach|坤|兑|approach, oversight|亲临督导
+20|观|guān|Contemplation|巽|坤|contemplation, observing|观察省思
+21|噬嗑|shì kè|Biting Through|离|震|biting through obstacles|明断除障
+22|贲|bì|Grace|艮|离|grace, adornment|文饰之美
+23|剥|bō|Splitting Apart|艮|坤|erosion; let things fall|剥落衰退
+24|复|fù|Return|坤|震|return, renewal|一阳来复
+25|无妄|wú wàng|Innocence|乾|震|sincerity, no pretence|真实无妄
+26|大畜|dà chù|Great Taming|艮|乾|great accumulation|蓄德积能
+27|颐|yí|Nourishment|艮|震|nourishment|颐养正道
+28|大过|dà guò|Great Exceeding|兑|巽|great excess, strain|过度承重
+29|坎|kǎn|The Abysmal|坎|坎|repeated danger; flow through|重险需诚
+30|离|lí|The Clinging|离|离|clinging, clarity|光明依附
+31|咸|xián|Influence|兑|艮|mutual influence, attraction|感应相通
+32|恒|héng|Duration|震|巽|endurance|恒久之道
+33|遁|dùn|Retreat|乾|艮|strategic retreat|适时退避
+34|大壮|dà zhuàng|Great Power|震|乾|great strength|壮盛守正
+35|晋|jìn|Progress|离|坤|advancement|日出晋升
+36|明夷|míng yí|Darkening of the Light|坤|离|light concealed|韬光养晦
+37|家人|jiā rén|The Family|巽|离|family, roles at home|家道正
+38|睽|kuí|Opposition|离|兑|opposition, divergence|异中求同
+39|蹇|jiǎn|Obstruction|坎|艮|obstruction|险阻难行
+40|解|xiè|Deliverance|震|坎|release|解难释结
+41|损|sǔn|Decrease|艮|兑|decrease, simplify|损己益人
+42|益|yì|Increase|巽|震|increase|损上益下
+43|夬|guài|Breakthrough|兑|乾|resolute breakthrough|决断去弊
+44|姤|gòu|Coming to Meet|乾|巽|encounter|不期而遇
+45|萃|cuì|Gathering Together|兑|坤|gathering|聚合众力
+46|升|shēng|Pushing Upward|坤|巽|rising gradually|积小成高
+47|困|kùn|Oppression|兑|坎|exhaustion, constraint|困境守志
+48|井|jǐng|The Well|坎|巽|the well, a shared source|井养不穷
+49|革|gé|Revolution|兑|离|transformation|变革更新
+50|鼎|dǐng|The Cauldron|离|巽|the cauldron, refinement|鼎新养贤
+51|震|zhèn|The Arousing|震|震|shock, awakening|震惊警醒
+52|艮|gèn|Keeping Still|艮|艮|stillness|知止而止
+53|渐|jiàn|Development|巽|艮|gradual progress|循序渐进
+54|归妹|guī mèi|The Marrying Maiden|震|兑|a subordinate position|名分不正
+55|丰|fēng|Abundance|震|离|abundance at its peak|丰盛如日中
+56|旅|lǚ|The Wanderer|离|艮|the traveller|旅途谨慎
+57|巽|xùn|The Gentle|巽|巽|gentle penetration|谦逊渗透
+58|兑|duì|The Joyous|兑|兑|joy, exchange|喜悦交流
+59|涣|huàn|Dispersion|巽|坎|dispersion|涣散重聚
+60|节|jié|Limitation|坎|兑|limitation|节制有度
+61|中孚|zhōng fú|Inner Truth|巽|兑|inner truth|诚信感化
+62|小过|xiǎo guò|Small Exceeding|震|艮|small exceeding|小事可为
+63|既济|jì jì|After Completion|坎|离|after completion|成而防衰
+64|未济|wèi jì|Before Completion|离|坎|before completion|未竟之功`;
+const HEX=HEXRAW.split('\n').map(l=>{const p=l.split('|');return {n:+p[0],cn:p[1],py:p[2],en:p[3],up:p[4],lo:p[5],k:[p[6],p[7]]}});
+const HMAP=Object.fromEntries(HEX.map(h=>[h.up+h.lo,h]));
+const linesOf=h=>[...TRI[h.lo].b,...TRI[h.up].b];
+const hxHtml=(lines,mv)=>`<span class="hx" aria-hidden="true">${lines.map((v,i)=>`<i class="${v?'':'y'} ${i===mv?'m':''}"></i>`).reverse().join('')}</span>`;
+
+/* intro yin-yang */
+const yy=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#F6F1E7" stroke="#344E41" stroke-width="3"/><path d="M${cx} ${cy-r}A${r} ${r} 0 0 1 ${cx} ${cy+r}A${r/2} ${r/2} 0 0 1 ${cx} ${cy}A${r/2} ${r/2} 0 0 0 ${cx} ${cy-r}Z" fill="#344E41"/><circle cx="${cx}" cy="${cy-r/2}" r="${r/7}" fill="#344E41"/><circle cx="${cx}" cy="${cy+r/2}" r="${r/7}" fill="#F6F1E7"/>`;
+$('#introYY').innerHTML=yy(100,100,64)+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<circle cx="${(100+86*Math.sin(a)).toFixed(1)}" cy="${(100-86*Math.cos(a)).toFixed(1)}" r="5" fill="#C5A46D"/>`}).join('');
+
+/* subnav */
+const MHS=[['mh-yy','Yin-Yang & Five Elements','阴阳五行'],['mh-bagua','Eight Trigrams','八卦'],['mh-hex','64 Hexagrams','六十四卦'],['mh-stems','Stems & Branches','天干地支'],['mh-calc','Casting','起卦'],['mh-read','Interpretation','解卦']];
+$('#mhNav').innerHTML=MHS.map(s=>`<button class="chip" data-to="${s[0]}">${T(s[1],s[2])}</button>`).join('');
+$('#mhNav').addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b)document.getElementById(b.dataset.to).scrollIntoView({behavior:'smooth'})});
+
+/* five elements */
+const WX=['fire','earth','metal','water','wood'];
+function renderWX(sel){const C=170,R=118,pts=WX.map((e,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [C+R*Math.cos(a),C+R*Math.sin(a)]});const fill={wood:'#7fa06f',fire:'#c98a6a',earth:'#C5A46D',metal:'#d9d2c3',water:'#7d8fa8'};
+let s=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#344E41"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8B7355"/></marker></defs>`;
+const seg=(a,b,off)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;return [a[0]+ux*off,a[1]+uy*off,b[0]-ux*off,b[1]-uy*off]};
+WX.forEach((e,i)=>{const j=(i+1)%5,q=seg(pts[i],pts[j],36);s+=`<line x1="${q[0]}" y1="${q[1]}" x2="${q[2]}" y2="${q[3]}" stroke="#344E41" stroke-width="2.2" marker-end="url(#ar)"/>`});
+WX.forEach((e,i)=>{const j=WX.indexOf(CTRL[e]),q=seg(pts[i],pts[j],38);s+=`<line x1="${q[0]}" y1="${q[1]}" x2="${q[2]}" y2="${q[3]}" stroke="#8B7355" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#ar2)"/>`});
+WX.forEach((e,i)=>{s+=`<g class="tri" data-el="${e}" tabindex="0" role="button" aria-label="${EL[e][0]}"><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="31" fill="${fill[e]}" stroke="${e===sel?'#344E41':'#fff'}" stroke-width="${e===sel?4:2}"/><text x="${pts[i][0]}" y="${pts[i][1]+3}" text-anchor="middle" font-size="24" font-family="Noto Serif SC,serif" fill="#2c2a24">${EL[e][1]}</text><text x="${pts[i][0]}" y="${pts[i][1]+20}" text-anchor="middle" font-size="11" fill="#2c2a24">${EL[e][0]}</text></g>`});
+$('#wuxing').innerHTML=s;
+const e=sel,inv=Object.keys(GEN).find(k=>GEN[k]===e),cb=Object.keys(CTRL).find(k=>CTRL[k]===e);
+$('#elInfo').innerHTML=`<h3 style="margin-bottom:4px">${EL[e][1]} · ${EL[e][0]}</h3><p class="small">${T(EL[e][2],EL[e][3])}</p><dl class="facts"><dt>${T('Generates','生')}</dt><dd>${EL[GEN[e]][1]} ${EL[GEN[e]][0]}</dd><dt>${T('Generated by','被生')}</dt><dd>${EL[inv][1]} ${EL[inv][0]}</dd><dt>${T('Controls','克')}</dt><dd>${EL[CTRL[e]][1]} ${EL[CTRL[e]][0]}</dd><dt>${T('Controlled by','被克')}</dt><dd>${EL[cb][1]} ${EL[cb][0]}</dd><dt>${T('Trigrams','卦')}</dt><dd>${Object.keys(TRI).filter(k=>TRI[k].el===e).join(' ')}</dd></dl>`}
+$('#wuxing').addEventListener('click',e=>{const g=e.target.closest('[data-el]');if(g)renderWX(g.dataset.el)});
+$('#wuxing').addEventListener('keydown',e=>{const g=e.target.closest('[data-el]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();renderWX(g.dataset.el)}});
+
+/* bagua */
+let order='pre',selTri='乾';
+$('#baguaOrder').innerHTML=[['pre','Early Heaven 先天','先天八卦'],['post','Later Heaven 后天','后天八卦']].map(o=>`<button class="chip" data-o="${o[0]}" aria-pressed="${o[0]==='pre'}">${T(o[1],o[2])}</button>`).join('');
+$('#baguaOrder').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;order=b.dataset.o;$$('#baguaOrder .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderBagua()});
+function renderBagua(){const C=220,R=128;let s=`<circle cx="${C}" cy="${C}" r="208" fill="var(--panel)" stroke="#C5A46D" stroke-width="2"/><circle cx="${C}" cy="${C}" r="160" fill="none" stroke="#A3B18A" stroke-dasharray="3 6"/>`+yy(C,C,58);
+for(const k in TRI){const t=TRI[k],ang=t[order],rad=ang*Math.PI/180;const lines=t.b.map((v,i)=>{const y=C-R+16-i*14;return v?`<rect x="${C-30}" y="${y}" width="60" height="8" rx="2" fill="var(--forest-ink)"/>`:`<rect x="${C-30}" y="${y}" width="25" height="8" rx="2" fill="var(--forest-ink)"/><rect x="${C+5}" y="${y}" width="25" height="8" rx="2" fill="var(--forest-ink)"/>`}).join('');
+const lx=C+178*Math.sin(rad),ly=C-178*Math.cos(rad);
+s+=`<g class="tri ${k===selTri?'sel':''}" data-t="${k}" tabindex="0" role="button" aria-label="${t.py} ${t.en}"><circle cx="${C+R*Math.sin(rad)}" cy="${C-R*Math.cos(rad)}" r="40" fill="transparent" stroke="${k===selTri?'#C5A46D':'transparent'}" stroke-width="2"/><g transform="rotate(${ang} ${C} ${C})">${lines}</g><text x="${lx}" y="${ly-2}" text-anchor="middle" font-size="24" font-family="Noto Serif SC,serif" fill="var(--forest-ink)">${k}</text><text x="${lx}" y="${ly+15}" text-anchor="middle" font-size="12" fill="var(--muted)">${t.py} · ${t.n}</text></g>`}
+$('#baguaSvg').innerHTML=s;
+const t=TRI[selTri];$('#triInfo').innerHTML=`<div class="row" style="gap:16px"><span style="font-family:'Noto Serif SC',serif;font-size:56px;color:var(--forest-ink);line-height:1">${selTri}</span><div><h3 style="margin:0">${t.py} · ${T(t.en,t.ch)}</h3><span class="small">${T('Early Heaven number','先天数')} ${t.n}</span></div></div>
+<dl class="facts"><dt>${T('Image','卦象')}</dt><dd>${t.ch} · ${t.en}</dd><dt>${T('Nature','卦德')}</dt><dd>${T(t.q[0],t.q[1])}</dd><dt>${T('Element','五行')}</dt><dd>${EL[t.el][1]} ${EL[t.el][0]}</dd><dt>${T('Family','家人')}</dt><dd>${T(t.fam[0],t.fam[1])}</dd><dt>${T('Body','身体')}</dt><dd>${T(t.body[0],t.body[1])}</dd><dt>${T('Animal','动物')}</dt><dd>${T(t.ani[0],t.ani[1])}</dd><dt>${T('Direction','方位')}</dt><dd>${T('Early','先天')} ${T(DIRS[t.pre][0],DIRS[t.pre][1])} · ${T('Later','后天')} ${T(DIRS[t.post][0],DIRS[t.post][1])}</dd><dt>${T('Lines','爻')}</dt><dd>${hxHtml(t.b,-1)}</dd></dl>
+<p class="small">${T('Lines are drawn bottom to top; in the wheel the bottom line faces the centre.','爻自下而上；在圆盘中，初爻朝向中心。')}</p>`}
+$('#baguaSvg').addEventListener('click',e=>{const g=e.target.closest('[data-t]');if(g){selTri=g.dataset.t;renderBagua()}});
+$('#baguaSvg').addEventListener('keydown',e=>{const g=e.target.closest('[data-t]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selTri=g.dataset.t;renderBagua();const n=$(`#baguaSvg [data-t="${selTri}"]`);if(n)n.focus()}});
+
+/* hexagram library */
+const triOpts=lab=>`<option value="">${lab}</option>`+Object.keys(TRI).map(k=>`<option value="${k}">${k} ${TRI[k].py} · ${TRI[k].en}</option>`).join('');
+$('#hexUp').innerHTML=triOpts('Upper: any · 上卦');$('#hexLo').innerHTML=triOpts('Lower: any · 下卦');
+let hnotes=store.get('hnotes',{});
+function renderHex(){const q=$('#hexSearch').value.trim().toLowerCase(),u=$('#hexUp').value,l=$('#hexLo').value;
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const vs=HEX.filter(h=>(!u||h.up===u)&&(!l||h.lo===l)&&(!q||String(h.n)===q||h.cn.includes(q)||norm(h.py).replace(/ /g,'').includes(norm(q).replace(/ /g,''))||h.en.toLowerCase().includes(q)||h.k[0].includes(q)));
+$('#hexGrid').innerHTML=vs.length?vs.map(h=>`<button class="hexcell" data-h="${h.n}"><span class="num">${h.n}</span><br>${hxHtml(linesOf(h),-1)}<span class="cn">${h.cn}</span><span class="py">${h.py}</span><br><span class="small">${h.en}</span></button>`).join(''):`<p class="small">${T('No hexagram matches.','没有符合的卦。')}</p>`}
+['hexSearch','hexUp','hexLo'].forEach(id=>document.getElementById(id).addEventListener('input',renderHex));
+function openHex(n){const h=HEX[n-1],L=linesOf(h),nu=HMAP[triOf(L.slice(2,5))+triOf(L.slice(1,4))];
+openSheet(`<div class="grid2" style="grid-template-columns:auto minmax(0,1fr);align-items:start"><div style="text-align:center">${hxHtml(L,-1).replace('class="hx"','class="hx" style="width:110px;gap:9px"')}</div><div>
+<p class="small" style="margin:0">${T('Hexagram','第')} ${h.n}${lang==='zh'?' 卦':''}</p><h2 style="margin:.1em 0"><span style="font-family:'Noto Serif SC',serif">${h.cn}</span> · ${h.py}</h2><p style="font-size:19px">${h.en}</p>
+<dl class="facts"><dt>${T('Upper trigram','上卦')}</dt><dd>${h.up} ${TRI[h.up].py} · ${T(TRI[h.up].en,TRI[h.up].ch)} (${EL[TRI[h.up].el][1]})</dd><dt>${T('Lower trigram','下卦')}</dt><dd>${h.lo} ${TRI[h.lo].py} · ${T(TRI[h.lo].en,TRI[h.lo].ch)} (${EL[TRI[h.lo].el][1]})</dd><dt>${T('Theme','卦意')}</dt><dd>${T(h.k[0],h.k[1])}</dd><dt>${T('Nuclear','互卦')}</dt><dd>${nu.n} ${nu.cn} · ${nu.en}</dd><dt>${T('Image','卦象')}</dt><dd>${TRI[h.up].ch}${TRI[h.lo].ch}${h.cn.length===1&&h.up===h.lo?'':''} · ${TRI[h.up].en} ${T('over','在上，')} ${TRI[h.lo].en}</dd></dl>
+<label for="hnote">${T('My study notes','我的研习笔记')}</label><textarea id="hnote">${esc(hnotes[h.n]||'')}</textarea><p class="small">${T('Saved in this browser.','保存在本浏览器。')}</p>
+</div></div>`);
+$('#hnote').addEventListener('input',e=>{hnotes[h.n]=e.target.value;store.set('hnotes',hnotes)})}
+$('#hexGrid').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)openHex(+b.dataset.h)});
+
+/* stems & branches */
+const STEMS=[['甲','jiǎ','wood',1],['乙','yǐ','wood',0],['丙','bǐng','fire',1],['丁','dīng','fire',0],['戊','wù','earth',1],['己','jǐ','earth',0],['庚','gēng','metal',1],['辛','xīn','metal',0],['壬','rén','water',1],['癸','guǐ','water',0]];
+const BR=[['子','zǐ','Rat','鼠','water'],['丑','chǒu','Ox','牛','earth'],['寅','yín','Tiger','虎','wood'],['卯','mǎo','Rabbit','兔','wood'],['辰','chén','Dragon','龙','earth'],['巳','sì','Snake','蛇','fire'],['午','wǔ','Horse','马','fire'],['未','wèi','Goat','羊','earth'],['申','shēn','Monkey','猴','metal'],['酉','yǒu','Rooster','鸡','metal'],['戌','xū','Dog','狗','earth'],['亥','hài','Pig','猪','water']];
+const hrs=i=>{const s=(i*2+23)%24,e=(s+2)%24,f=n=>String(n).padStart(2,'0')+':00';return f(s)+'–'+f(e)};
+$('#stems').innerHTML=STEMS.map(s=>`<tr><td class="cn">${s[0]}</td><td>${s[1]}</td><td>${T((s[3]?'Yang ':'Yin ')+EL[s[2]][0],(s[3]?'阳':'阴')+EL[s[2]][1])}</td></tr>`).join('');
+$('#branches').innerHTML=BR.map((b,i)=>`<tr><td>${i+1}</td><td class="cn">${b[0]} <span class="small">${b[1]}</span></td><td>${T(b[2],b[3])}</td><td>${T(EL[b[4]][0],EL[b[4]][1])}</td><td style="white-space:nowrap">${hrs(i)}</td></tr>`).join('');
+
+/* calculator */
+let mode='num';
+$('#calcMode').innerHTML=[['num','Number method','数字起卦'],['time','Time method','时间起卦']].map(m=>`<button class="chip" data-m="${m[0]}" aria-pressed="${m[0]==='num'}">${T(m[1],m[2])}</button>`).join('');
+$('#calcMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#calcMode .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#numIn').hidden=mode!=='num';$('#timeIn').hidden=mode!=='time';calc()});
+const brOpts=BR.map((b,i)=>`<option value="${i+1}">${i+1} · ${b[0]} ${b[1]} (${b[2]})</option>`).join('');
+$('#yb').innerHTML=brOpts;$('#hb').innerHTML=brOpts;
+{const now=new Date();$('#yb').value=String(((now.getFullYear()-4)%12+12)%12+1);$('#hb').value=String(Math.floor((now.getHours()+1)/2)%12+1)}
+['n1','n2','yb','lm','ld','hb'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+function calc(){let a,b,work;
+if(mode==='num'){a=Math.max(1,parseInt($('#n1').value)||0);b=Math.max(1,parseInt($('#n2').value)||0);work=[`${T('Upper','上卦')}: ${a} mod 8 = ${a%8||8}`,`${T('Lower','下卦')}: ${b} mod 8 = ${b%8||8}`,`${T('Moving line','动爻')}: (${a} + ${b}) mod 6 = ${(a+b)%6||6}`]}
+else{const y=+$('#yb').value,m=Math.min(12,Math.max(1,parseInt($('#lm').value)||1)),d=Math.min(30,Math.max(1,parseInt($('#ld').value)||1)),h=+$('#hb').value;a=y+m+d;b=a+h;work=[`${T('Upper','上卦')}: ${y} + ${m} + ${d} = ${a}; mod 8 = ${a%8||8}`,`${T('Lower','下卦')}: ${a} + ${h} = ${b}; mod 8 = ${b%8||8}`,`${T('Moving line','动爻')}: ${b} mod 6 = ${b%6||6}`]}
+const up=BYNUM[a%8],lo=BYNUM[b%8],mv=(mode==='num'?(a+b):b)%6||6;
+const L=[...TRI[lo].b,...TRI[up].b],C=L.slice();C[mv-1]=1-C[mv-1];
+const ben=HMAP[up+lo],hu=HMAP[triOf(L.slice(2,5))+triOf(L.slice(1,4))],bian=HMAP[triOf(C.slice(3))+triOf(C.slice(0,3))];
+const yong=mv<=3?lo:up,ti=mv<=3?up:lo,te=TRI[ti].el,ye=TRI[yong].el;
+let r;if(te===ye)r=['Ti and Yong share an element (比和): ease and mutual support.','体用比和：顺畅，彼此扶持。'];else if(GEN[ye]===te)r=['Yong generates Ti (用生体): circumstances feed the asker; traditionally favourable.','用生体：外境滋养自身，传统上为吉。'];else if(GEN[te]===ye)r=['Ti generates Yong (体生用): the asker pours energy out; expect effort or drain.','体生用：自身向外付出，或有耗损。'];else if(CTRL[te]===ye)r=['Ti controls Yong (体克用): achievable, with effort.','体克用：可以掌控，但需用力。'];else r=['Yong controls Ti (用克体): pressure on the asker; proceed with care.','用克体：外境压力较大，宜谨慎。'];
+const box=(lab,h,lines,m,extra)=>`<div><span class="small">${lab}</span>${hxHtml(lines,m)}<div class="cn">${h.cn}</div><div class="small">${h.n} · ${h.py}<br>${h.en}</div>${extra||''}</div>`;
+$('#calcOut').innerHTML=`<div class="res">${box(T('Primary 本卦','本卦'),ben,L,mv-1,`<div style="margin-top:6px"><span class="tag">${T('Ti','体')} ${ti}</span><span class="tag">${T('Yong','用')} ${yong}</span></div>`)}${box(T('Nuclear 互卦','互卦'),hu,linesOf(hu),-1)}${box(T('Changed 变卦','变卦'),bian,C,mv-1)}</div>
+<div class="relbox"><b>${ti} ${EL[te][1]} ${EL[te][0]} (${T('Ti','体')}) · ${yong} ${EL[ye][1]} ${EL[ye][0]} (${T('Yong','用')})</b><br>${T(r[0],r[1])}<br><span class="small">${T('Primary theme: '+ben.k[0]+'. Changed theme: '+bian.k[0]+'.','本卦意：'+ben.k[1]+'；变卦意：'+bian.k[1]+'。')}</span></div>
+<div class="work">${work.join('<br>')}<br>${T(`Moving line ${mv} is in the ${mv<=3?'lower':'upper'} trigram, so ${yong} is Yong.`,`动爻为第${mv}爻，在${mv<=3?'下':'上'}卦，故${yong}为用。`)}</div>
+<p class="small" style="margin-top:8px">${T('A study aid. Traditional favourable/unfavourable labels are starting points for reflection, not verdicts.','学习工具。传统吉凶仅作反思起点，并非定论。')}</p>`}
+$('#loadExample').addEventListener('click',()=>{$('#calcMode [data-m="num"]').click();$('#n1').value=5;$('#n2').value=3;calc();$('#mh-calc').scrollIntoView({behavior:'smooth'})});
+
+/* ---------- journal ---------- */
+const CATS=[['article','Articles','文章'],['tarot','Tarot logs','塔罗记录'],['meihua','Mei Hua cases','梅花案例'],['daily','Daily cards','每日一牌'],['reflection','Reflections','随想']];
+const catName=k=>{const c=CATS.find(x=>x[0]===k);return c?T(c[1],c[2]):''};
+const ENTRIES=[
+{id:1,cat:'article',date:'2026-11-02',feat:1,pub:1,tags:['fool','major arcana','beginnings'],t:['The Fool is not foolish','愚人并不愚蠢'],b:["When I first met the Fool I read it as a warning about naivety. After a month of daily draws, I read it as permission: the willingness to begin before you feel ready. The cliff in the picture is not a mistake. It is the edge of what I already know.","In readings I now ask: what would you try here if you allowed yourself to be a beginner?"],bz:['刚接触愚人时，我把它读成对天真的警告。一个月的每日抽牌后，我把它读成一种允许：在觉得准备好之前就开始。画中的悬崖不是错误，而是我已知世界的边缘。','现在解读时我会问：如果允许自己在这里当个初学者，你会尝试什么？']},
+{id:2,cat:'meihua',date:'2026-10-28',feat:1,pub:1,tags:['家人','小畜','number method'],t:['Case study: 家人 changing to 小畜','案例：家人之小畜'],b:["A study partner asked whether to take on an extra project this term and offered the numbers 5 and 3. Upper 巽, lower 离, moving line 2. Primary 家人 (37), nuclear 未济 (64), changed 小畜 (9).","The moving line sits in the lower trigram, so 离 fire is Yong and 巽 wood is Ti. Wood feeds fire: energy flows outward. Read alongside 小畜's 'small restraint', I suggested the project was possible but would quietly drain time, and that gathering resources first would help. Follow-up pending."],bz:['一位学伴问本学期是否该接一个额外项目，报数五与三。上巽下离，动爻二。本卦家人（三十七），互卦未济（六十四），变卦小畜（九）。','动爻在下卦，离火为用，巽木为体。木生火，力量外流。结合小畜的「小有蓄止」，我认为项目可行，但会悄悄耗时，宜先蓄积资源。后续待记录。']},
+{id:3,cat:'tarot',date:'2026-11-10',pub:1,tags:['three-card','practice'],t:['Practice log: three cards on my study rhythm','练习记录：三张牌看学习节奏'],b:["Past: Eight of Pentacles. Present: Four of Swords. Future: Page of Cups. The story felt obvious once I said it aloud: I have been grinding, my body is asking for rest, and curiosity comes back when I let it.","Lesson for me as a reader: say the story out loud before looking anything up."],bz:['过去：星币八。现在：宝剑四。未来：圣杯侍从。说出来后故事很清楚：我一直在埋头苦干，身体在要求休息，而好奇心会在我允许时回来。','作为解读者的收获：先把故事说出来，再去查书。']},
+{id:4,cat:'daily',date:'2026-11-18',pub:1,tags:['daily','pentacles'],t:['Daily card: Four of Pentacles','每日一牌：星币四'],b:["Holding tight. I noticed I was protecting my calendar as if time could be hoarded. Tonight I'll give one hour away on purpose and see how it feels."],bz:['紧紧抓住。我发现自己像囤积一样守着日程表。今晚刻意让出一小时，看看感觉如何。']},
+{id:5,cat:'article',date:'2026-09-30',pub:1,tags:['five elements','theory'],t:['Five Elements as a language of relationship','五行：一种关系的语言'],b:["I used to memorise the generating and controlling cycles as two lists. They clicked when I started reading them as verbs: wood feeds fire, water checks fire. Every Ti-Yong judgement in Mei Hua is a small sentence in this grammar.","Next step: practise translating each relationship into a plain-language sentence for clients."],bz:['我曾把相生相克当两张清单来背。直到把它们当成动词才豁然开朗：木生火，水克火。梅花易数里每一个体用判断，都是这套语法里的一句短句。','下一步：练习把每种关系翻译成来访者听得懂的话。']},
+{id:6,cat:'reflection',date:'2026-10-12',pub:1,tags:['reversals','method'],t:['How I read reversals','我如何读逆位'],b:["I don't treat a reversed card as the opposite of its upright meaning. I read it as the same energy blocked, turned inward, or still forming. It keeps readings gentler and more precise."],bz:['我不把逆位当作正位的反面，而是读作同一股能量受阻、转向内在或尚在形成。这让解读更温和，也更精确。']},
+{id:7,cat:'reflection',date:'2026-11-20',pub:0,tags:['draft'],t:['Draft: questions I am not ready to publish','草稿：还不想公开的问题'],b:["How do I explain to a client that I'm still learning without sounding unsure? Maybe being honest about it is the reassurance."],bz:['如何向来访者说明我仍在学习，又不显得没把握？也许坦诚本身就是安心。']},
+{id:8,cat:'meihua',date:'2026-11-05',pub:0,tags:['time method','arithmetic'],t:['Time-method practice: checking my sums','时间起卦练习：核对算法'],b:["Three practice casts with year, lunar month, day and hour. I forgot once that the hour is added only for the lower trigram and moving line. Writing the formula on a card for my desk."],bz:['用年、农历月、日、时练习三次。有一次忘了时辰只加在下卦和动爻上。把公式写在卡片上放在书桌。']},
+{id:9,cat:'daily',date:'2026-11-22',pub:1,tags:['daily','moon','major arcana'],t:['Daily card: The Moon','每日一牌：月亮'],b:["A foggy day with a foggy card. Instead of pushing for clarity I wrote down three things I was assuming and checked one. It was wrong, which was a relief."],bz:['雾天抽到一张雾一样的牌。我没有强求清晰，而是写下三个自己的假设，核对其中一个。它是错的，反而松了口气。']}];
+let mine=store.get('notes',[]);let jcat='all';
+const allEntries=()=>[...mine,...ENTRIES].sort((a,b)=>b.date.localeCompare(a.date));
+const entryText=e=>e.own?esc(e.t[0]):T(e.t[0],e.t[1]);
+const jCard=e=>`<button class="jcard" data-j="${e.id}">${e.pub?'':`<span class="lock">${T('Private','私密')}</span>`}<span class="jmeta">${e.date} · ${catName(e.cat)}${e.own?' · '+T('your note','你的笔记'):''}</span><h3>${entryText(e)}</h3><p class="small" style="margin:0">${e.own?esc(e.b[0].slice(0,120)):T(e.b[0].slice(0,120)+'…',e.bz[0].slice(0,60)+'…')}</p><div style="margin-top:10px">${e.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div></button>`;
+$('#jCats').innerHTML=[['all','All','全部'],...CATS].map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]==='all'}">${T(c[1],c[2])}</button>`).join('');
+$('#jCats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;jcat=b.dataset.c;$$('#jCats .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderJournal()});
+$('#jSearch').addEventListener('input',renderJournal);$('#showPriv').addEventListener('change',renderJournal);
+$('#ntCat').innerHTML=CATS.map(c=>`<option value="${c[0]}">${c[1]} · ${c[2]}</option>`).join('');
+function renderJournal(){const q=$('#jSearch').value.trim().toLowerCase(),sp=$('#showPriv').checked;
+const vs=allEntries().filter(e=>(sp||e.pub)&&(jcat==='all'||e.cat===jcat)&&(!q||(e.t.join(' ')+' '+e.b.join(' ')+' '+(e.bz||[]).join(' ')+' '+e.tags.join(' ')).toLowerCase().includes(q)));
+$('#jGrid').innerHTML=vs.map(jCard).join('');$('#jEmpty').hidden=vs.length>0;
+$('#featJ').innerHTML=ENTRIES.filter(e=>e.feat).map(e=>jCard(e).replace('<span class="jmeta">',`<span class="hand" style="font-size:19px">${T('featured','精选')}</span><br><span class="jmeta">`)).join('');
+$('#homeJournal').innerHTML=allEntries().filter(e=>e.pub&&!e.own).slice(0,3).map(jCard).join('')}
+function openEntry(id){const e=allEntries().find(x=>String(x.id)===String(id));if(!e)return;
+const body=e.own?e.b.map(p=>`<p>${esc(p)}</p>`).join(''):e.b.map((p,i)=>`<p>${T(p,e.bz[i]||'')}</p>`).join('');
+openSheet(`<article class="reader"><p class="jmeta">${e.date} · ${catName(e.cat)} · ${e.pub?T('Public','公开'):T('Private','私密')}</p><h2>${entryText(e)}</h2>${body}<div>${e.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div>${e.own?`<p style="margin-top:18px"><button class="btn ghost" id="delNote">${T('Delete this note','删除此笔记')}</button></p>`:`<p class="small" style="margin-top:18px">${T('Sample entry','示例内容')}</p>`}</article>`);
+if(e.own)$('#delNote').addEventListener('click',()=>{mine=mine.filter(x=>x.id!==e.id);store.set('notes',mine);closeSheet();renderJournal()})}
+document.addEventListener('click',e=>{const b=e.target.closest('.jcard');if(b)openEntry(b.dataset.j)});
+$('#noteForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#ntTitle').value.trim(),b=$('#ntBody').value.trim();if(!t||!b)return;
+mine.unshift({id:'n'+Date.now(),own:1,cat:$('#ntCat').value,date:new Date().toISOString().slice(0,10),pub:$('#ntVis').value==='public'?1:0,tags:$('#ntTags').value.split(',').map(s=>s.trim()).filter(Boolean),t:[t,t],b:b.split(/\n+/)});
+store.set('notes',mine);e.target.reset();$('#newNote').open=false;renderJournal();$('#jGrid').scrollIntoView({behavior:'smooth'})});
+
+/* ---------- booking ---------- */
+const SVC=[
+{id:'tp',t:['Tarot — Personal Reflection','塔罗 · 个人反思'],d:['A calm look at where you are: one theme, one spread, and questions to carry forward.','温和地看看你现在的位置：一个主题、一个牌阵、几个可以继续思考的问题。'],dur:['45 minutes','45分钟'],price:'$40',fmt:['Live video call, or a written reading within 3 days','视频通话，或3天内提供文字解读']},
+{id:'tr',t:['Tarot — Relationships & Career','塔罗 · 关系与事业'],d:["Explore a relationship or work crossroads from your side: patterns, choices and what's in your hands.",'从你的角度探索一段关系或职业路口：模式、选择，以及你能把握的部分。'],dur:['60 minutes','60分钟'],price:'$55',fmt:['Live video call with spread photos afterwards','视频通话，结束后发送牌阵照片']},
+{id:'mh',t:['Mei Hua Yi Shu — Question-Based Reading','梅花易数 · 一事一占'],d:['One clear question, one hexagram cast by number or time, with Ti-Yong analysis explained in plain language.','一个清楚的问题，以数或时起一卦，用平实的语言解释体用生克。'],dur:['30 minutes','30分钟'],price:'$35',fmt:['Written reading with the full working, plus a short call','含完整推算的文字解读，另附简短通话']},
+{id:'cb',t:['Combined Tarot & Mei Hua Reading','塔罗与梅花合参'],d:['Your question seen twice: Tarot for the emotional landscape, Mei Hua for the shape of change.','同一问题看两次：塔罗看情绪地貌，梅花看变化之形。'],dur:['75 minutes','75分钟'],price:'$75',fmt:['Live video call and written summary','视频通话加文字总结']}];
+$('#svcCards').innerHTML=SVC.map((s,i)=>`<div class="panel svc"><svg viewBox="0 0 80 80" style="width:54px;height:54px;color:${['#A3B18A','#B7A6C9','#8B7355','#344E41'][i]}" aria-hidden="true"><use href="#${['rabbit','deer','owl','cat'][i]}"/></svg><h3 style="margin-top:8px">${T(s.t[0],s.t[1])}</h3><p>${T(s.d[0],s.d[1])}</p><dl class="meta"><dt>${T('Duration','时长')}</dt><dd>${T(s.dur[0],s.dur[1])}</dd><dt>${T('Format','形式')}</dt><dd>${T(s.fmt[0],s.fmt[1])}</dd><dt>${T('Price','价格')}</dt><dd><span class="price">${s.price}</span> <span class="small">${T('placeholder','占位')}</span></dd></dl><button class="btn" data-book="${s.id}">${T('Book a Reading','预约解读')}</button></div>`).join('');
+$('#svcCards').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;bk.svc=b.dataset.book;bk.step=2;renderBook();$('#bookFlow').scrollIntoView({behavior:'smooth'})});
+const STEPN=[['Service','服务'],['Date & time','日期时间'],['Your details','联系方式'],['Your question','问题'],['Confirm','确认']];
+let bk={step:1,svc:'',day:'',slot:'',name:'',email:'',topic:'',q:'',sent:false};
+const DAYS=[];{const d0=new Date();for(let i=1;i<=21;i++){const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i);DAYS.push(d)}}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const openDay=d=>[2,4,6].includes(d.getDay());
+const SLOTS=['10:00','13:30','16:00','19:00'];
+const taken=(d,s)=>(d.getDate()*7+SLOTS.indexOf(s)*3)%5===0;
+const fmtD=(d,l)=>d.toLocaleDateString(l==='zh'?'zh-CN':'en-US',{weekday:'short',month:'short',day:'numeric'});
+function renderBook(){
+$('#steps').innerHTML=STEPN.map((s,i)=>`<li class="${i+1===bk.step?'on':i+1<bk.step?'done':''}">${i+1}. ${T(s[0],s[1])}</li>`).join('');
+const back=bk.step>1&&!bk.sent?`<button class="btn ghost" data-nav="-1">← ${T('Back','上一步')}</button>`:'';
+const nextBtn=(ok,lab)=>`<button class="btn" data-nav="1" ${ok?'':'disabled'}>${lab||T('Continue','继续')} →</button>`;
+let h='';const svc=SVC.find(s=>s.id===bk.svc);
+if(bk.step===1)h=`<h3>${T('Choose a reading','选择解读')}</h3><div class="opts">${SVC.map(s=>`<button class="opt" data-svc="${s.id}" aria-pressed="${bk.svc===s.id}"><b>${T(s.t[0],s.t[1])}</b><br><span class="small">${T(s.dur[0],s.dur[1])} · ${s.price} ${T('(placeholder)','（占位）')}</span></button>`).join('')}</div><div class="row" style="margin-top:18px">${nextBtn(!!bk.svc)}</div>`;
+if(bk.step===2){const day=DAYS.find(d=>iso(d)===bk.day);h=`<h3>${T('Pick a day and time','选择日期与时间')}</h3><p class="small">${T('Sample availability: Tue, Thu, Sat. Times in Arizona time (MST).','示例时段：周二、周四、周六。时间为亚利桑那时间（MST）。')}</p><div class="days">${DAYS.map(d=>`<button class="day" data-day="${iso(d)}" aria-pressed="${bk.day===iso(d)}" ${openDay(d)?'':'disabled'}>${T(fmtD(d,'en'),fmtD(d,'zh'))}</button>`).join('')}</div>${day?`<div class="slots">${SLOTS.map(s=>`<button class="chip" data-slot="${s}" aria-pressed="${bk.slot===s}" ${taken(day,s)?'disabled':''}>${s}${taken(day,s)?' '+T('taken','已约'):''}</button>`).join('')}</div>`:`<p class="small" style="margin-top:12px">${T('Choose a day to see times.','先选日期再看时段。')}</p>`}<div class="row" style="margin-top:18px">${back}${nextBtn(bk.day&&bk.slot)}</div>`}
+if(bk.step===3)h=`<h3>${T('How can I reach you?','如何联系你？')}</h3><div class="field"><label for="bkName">${T('Name','称呼')}</label><input id="bkName" value="${esc(bk.name)}" autocomplete="name"></div><div class="field"><label for="bkEmail">${T('Email','邮箱')}</label><input id="bkEmail" type="email" value="${esc(bk.email)}" autocomplete="email"><div class="err" id="emErr" hidden>${T('Please enter a valid email address.','请输入有效的邮箱地址。')}</div></div><div class="row">${back}${nextBtn(true)}</div>`;
+if(bk.step===4)h=`<h3>${T('Anything you’d like to explore? (optional)','想探索什么？（可选）')}</h3><div class="field"><label for="bkTopic">${T('Topic','主题')}</label><select id="bkTopic">${[['','No preference','不限'],['self','Personal growth','个人成长'],['love','Love & relationships','感情与关系'],['work','Work & study','工作与学业'],['change','A decision or change','抉择或变化']].map(o=>`<option value="${o[0]}" ${bk.topic===o[0]?'selected':''}>${o[1]} · ${o[2]}</option>`).join('')}</select></div><div class="field"><label for="bkQ">${T('Your question, in your own words','用你自己的话写下问题')}</label><textarea id="bkQ" placeholder="${lang==='zh'?'例如：我该如何面对新工作的转变？':'e.g. How can I approach the change in my work this season?'}">${esc(bk.q)}</textarea><p class="small">${T('Open questions about your own path work best.','关于你自己道路的开放式问题效果最好。')}</p></div><div class="row">${back}${nextBtn(true)}</div>`;
+if(bk.step===5){const day=DAYS.find(d=>iso(d)===bk.day);const sum=`${svc.t[0]}\n${day?fmtD(day,'en'):''} ${bk.slot} MST\n${bk.name} <${bk.email}>\n${bk.q||'(no question given)'}`;
+h=bk.sent?`<h3>${T('Demo request recorded','演示请求已记录')}</h3><div class="notice"><b>${T('This was a demo.','这是演示。')}</b> ${T('No message was sent, no session was booked and no payment was taken. To request a real reading, email yhzhang2517@gmail.com with the summary below.','未发送任何信息，未预约任何时段，也未收取费用。如需真实预约，请将以下摘要发送至 yhzhang2517@gmail.com。')}</div><pre style="white-space:pre-wrap;background:var(--sage-soft);padding:14px;border-radius:12px;font:15px/1.5 Karla,sans-serif">${esc(sum)}</pre><div class="row"><button class="btn" id="copySum">${T('Copy summary','复制摘要')}</button><button class="btn ghost" id="restart">${T('Start over','重新开始')}</button></div><h4 style="margin-top:20px">${T('What happens next (once booking is live)','正式开放后的流程')}</h4><ol><li>${T('I confirm the time by email within 2 days.','我会在2天内邮件确认时间。')}</li><li>${T('You receive a short prep note and payment link.','你会收到简短的准备说明与付款链接。')}</li><li>${T('We meet, or your written reading arrives.','我们见面，或你收到文字解读。')}</li></ol>`
+:`<h3>${T('Check your request','核对预约')}</h3><dl class="facts"><dt>${T('Reading','解读')}</dt><dd>${T(svc.t[0],svc.t[1])}</dd><dt>${T('When','时间')}</dt><dd>${day?T(fmtD(day,'en'),fmtD(day,'zh')):''} · ${bk.slot} MST</dd><dt>${T('Name','称呼')}</dt><dd>${esc(bk.name)}</dd><dt>${T('Email','邮箱')}</dt><dd>${esc(bk.email)}</dd><dt>${T('Question','问题')}</dt><dd>${bk.q?esc(bk.q):T('None given','未填写')}</dd><dt>${T('Price','价格')}</dt><dd>${svc.price} ${T('(placeholder)','（占位）')}</dd></dl><label style="font-weight:400;display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="agree" style="width:auto;margin-top:5px" ${bk.agree?'checked':''}> <span>${T('I understand readings are reflective, not predictions or medical, legal or financial advice.','我理解解读是反思性的，并非预言，也非医疗、法律或财务建议。')}</span></label><div class="row" style="margin-top:16px">${back}<button class="btn gold" id="sendReq" ${bk.agree?'':'disabled'}>${T('Send demo request','提交演示请求')}</button></div>`}
+$('#stepBody').innerHTML=h}
+function readFields(){const g=id=>document.getElementById(id);if(g('bkName'))bk.name=g('bkName').value.trim();if(g('bkEmail'))bk.email=g('bkEmail').value.trim();if(g('bkTopic'))bk.topic=g('bkTopic').value;if(g('bkQ'))bk.q=g('bkQ').value.trim()}
+$('#stepBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;readFields();
+if(t.dataset.svc){bk.svc=t.dataset.svc;return renderBook()}
+if(t.dataset.day){bk.day=t.dataset.day;bk.slot='';return renderBook()}
+if(t.dataset.slot){bk.slot=t.dataset.slot;return renderBook()}
+if(t.dataset.nav){const d=+t.dataset.nav;if(d>0&&bk.step===3){const okE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bk.email);if(!bk.name||!okE){$('#emErr').hidden=okE;if(!bk.name)$('#bkName').focus();else $('#bkEmail').focus();if(!bk.name&&okE){$('#emErr').hidden=false;$('#emErr').innerHTML=T('Please add your name.','请填写称呼。')}return}}bk.step+=d;return renderBook()}
+if(t.id==='sendReq'){bk.sent=true;return renderBook()}
+if(t.id==='restart'){bk={step:1,svc:'',day:'',slot:'',name:'',email:'',topic:'',q:'',sent:false};return renderBook()}
+if(t.id==='copySum'){const txt=$('#stepBody pre').textContent;try{navigator.clipboard.writeText(txt).then(()=>{t.innerHTML=T('Copied','已复制')},()=>{t.innerHTML=T('Select the text to copy','请手动选择复制')})}catch(err){t.innerHTML=T('Select the text to copy','请手动选择复制')}}});
+$('#stepBody').addEventListener('change',e=>{if(e.target.id==='agree'){bk.agree=e.target.checked;readFields();renderBook()}});
+const FAQ=[['Do you predict the future?','你会预测未来吗？','No. I read cards and hexagrams as mirrors for reflection. They can show patterns and possibilities; you make the choices.','不会。我把牌与卦当作反思的镜子，它们呈现模式与可能，选择权在你。'],['What kind of question works best?','什么样的问题最合适？','Open questions about your own path: “How can I approach…?” or “What do I need to understand about…?”','关于你自己道路的开放式问题，例如「我该如何面对……？」或「关于……我需要了解什么？」'],['Can you read about someone else?','可以看别人的事吗？',"I focus on your side of a situation. I don't do readings meant to monitor or decide for another person.",'我专注于你在一段关系或处境中的一方，不做窥探或替他人做决定的解读。'],['Is my question confidential?','我的问题会保密吗？','Yes. Questions stay between us. A reading only becomes a case study with your written permission, anonymised.','会。问题只在我们之间。只有在你书面同意并匿名处理后，才会作为案例。'],['Why are prices placeholders?','为什么价格是占位？',"I'm in a practice period and still setting rates. Final prices will be listed here before bookings open.",'我仍在练习期，价格尚未确定。正式开放预约前会在此公布。'],['Which language are readings in?','用什么语言解读？','English or Mandarin Chinese, whichever is more comfortable for you.','英文或中文，以你舒服为准。']];
+$('#faq').innerHTML=FAQ.map(f=>`<details><summary>${T(f[0],f[1])}</summary><p style="margin-top:8px">${T(f[2],f[3])}</p></details>`).join('');
+const BOUNDS=[['No predictions of health, pregnancy, death, legal outcomes or investments.','不预测健康、怀孕、生死、法律结果或投资。'],['Not a substitute for a doctor, lawyer, financial adviser or therapist.','不能替代医生、律师、理财顾问或心理咨询师。'],['If you are in crisis, please contact local emergency services or a crisis line first.','如你正处于危机中，请先联系当地紧急服务或危机热线。'],['Readings are for adults aged 18 and over.','仅为18岁及以上人士提供解读。'],["I may gently decline a question that I don't feel able to hold well.",'对于我无法妥善承接的问题，我可能会温和地婉拒。']];
+$('#bounds').innerHTML=BOUNDS.map(b=>`<li style="margin-bottom:8px">${T(b[0],b[1])}</li>`).join('');
+
+/* ---------- about ---------- */
+const ABOUT=[['fox','My learning journey','我的学习之路','I started with a single deck and a notebook, drawing one card a day and writing what I noticed. Mei Hua came later, through the I Ching, and the two now talk to each other in my notes.','我从一副牌和一本笔记开始，每天抽一张，写下所见。后来经由易经走进梅花易数，如今两者在我的笔记里彼此对话。'],['owl','Why I study divination','为什么学习占卜','Not to know what will happen, but to slow down and look at a question from angles I would not find on my own. Symbols give me a vocabulary for things that are hard to say.','不是为了知道会发生什么，而是为了慢下来，从我自己想不到的角度看一个问题。符号给了我表达难言之事的词汇。'],['deer','Nature and animals','自然与动物','Woods, weather and animals are my favourite teachers of timing: the fox waits, the deer listens, the seasons turn without hurry. You will find them all over this library.','森林、天气与动物是我最喜欢的时机老师：狐狸会等待，鹿会倾听，季节从不急躁。它们遍布这座图书馆。'],['rabbit','My philosophy of interpretation','我的解读理念','A reading is a conversation, not a verdict. I name what I see, say where I am unsure, and leave room for your own meaning.','解读是对话，而非判决。我说出所见，坦白不确定之处，并为你自己的理解留出空间。'],['cat','How I hold client readings','我如何对待来访解读','Gently and honestly. I keep your question private, avoid fear-based language, and stay within clear boundaries. I would rather say “I don’t know” than pretend.','温和而诚实。我会保守你的问题，不用制造恐惧的语言，守住清晰的界限。宁可说「我不知道」，也不假装。']];
+$('#aboutBlocks').innerHTML=ABOUT.map(a=>`<div class="panel">${a[0]==='fox'?FOX.replace('class="ill"','class="companion" style="width:84px;height:84px"'):`<svg class="companion" viewBox="0 0 80 80" aria-hidden="true" style="color:${a[0]==='deer'?'#8B7355':a[0]==='rabbit'?'#A3B18A':'#B7A6C9'}"><use href="#${a[0]}"/></svg>`}<h3>${T(a[1],a[2])}</h3><p>${T(a[3],a[4])}</p></div>`).join('')+`<div class="panel" style="background:var(--lav-soft)"><p class="hand" style="font-size:26px">${T('Still learning, always.','永远在学习。')}</p><p>${T('This library will keep changing as I do. Thank you for wandering through it.','这座图书馆会随我一起改变。谢谢你来这里漫步。')}</p></div>`;
+
+/* ---------- boot ---------- */
+setLang(lang);renderProgress();renderGrid();renderSpread();renderWX('wood');renderBagua();renderHex();calc();renderJournal();renderBook();route();
+}
+</script>
+</body>
+</html>
